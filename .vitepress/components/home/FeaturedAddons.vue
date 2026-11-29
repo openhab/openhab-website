@@ -7,7 +7,7 @@
       <a :href="withBase(addon.url)" v-for="addon in featuredAddons" :key="addon.url" class="logo-container">
         <img
           v-if="addon.logo"
-          :src="withBase(addon.logo.replace('images/addons/', '/logos/'))"
+          :src="withBase(addon.logo)"
           class="featured-logo"
           :alt="addon.label || 'Binding logo'"
         />

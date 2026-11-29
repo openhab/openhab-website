@@ -25,10 +25,8 @@ const isEsh = computed(() => {
   return Boolean(frontmatter.value.source && frontmatter.value.source.indexOf('eclipse/smarthome') > 0)
 })
 
-const editUrl = computed(() => {
-  if (!frontmatter.value.source) return null
-  return frontmatter.value.source.replace('/blob/', '/edit/').replace('/developer/', '/developers/')
-})
+// openhab-docs provides the URL of GitHub's web editor for the page in the `edit` frontmatter
+const editUrl = computed(() => frontmatter.value.edit || null)
 </script>
 
 <style scoped>

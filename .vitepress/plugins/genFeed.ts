@@ -4,20 +4,15 @@ import { type SiteConfig, createContentLoader } from 'vitepress'
 import { Feed } from 'feed'
 
 function findHeadMeta(post: any, key: string): string | undefined {
-  const head = post.frontmatter.head
-  if (Array.isArray(head)) {
-    const match = head.find(
-      (item: any) =>
-        Array.isArray(item) &&
-        item[0] === 'meta' &&
-        item[1] &&
-        (item[1].property === key || item[1].name === key)
-    )
-    if (match?.[1]?.content) return match[1].content
-  }
-  return post.frontmatter.meta?.find(
-    (m: any) => m.property === key || m.name === key
-  )?.content
+  const head = Array.isArray(post.frontmatter.head) ? post.frontmatter.head : []
+  const match = head.find(
+    (item: any) =>
+      Array.isArray(item) &&
+      item[0] === 'meta' &&
+      item[1] &&
+      (item[1].property === key || item[1].name === key)
+  )
+  return match?.[1]?.content
 }
 
 function resolveDescription(post: any): string {
