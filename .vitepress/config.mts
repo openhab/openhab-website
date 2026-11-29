@@ -28,100 +28,6 @@ function safeRequire(filePath: string, fallback: any = []) {
   return fallback
 }
 
-// Helper to extract page title from Markdown FrontMatter or first H1 heading
-function getPageTitle(relPath: string): string | undefined {
-  const cleanPath = relPath.replace(/^\/+/, '').replace(/\/+$/, '')
-  const roots = [
-    path.resolve(__dirname, '../docs')
-  ]
-
-  const candidates: string[] = []
-  for (const root of roots) {
-    if (!cleanPath) {
-      candidates.push(path.join(root, 'index.md'), path.join(root, 'README.md'))
-    } else {
-      candidates.push(
-        path.join(root, `${cleanPath}.md`),
-        path.join(root, cleanPath, 'index.md'),
-        path.join(root, cleanPath, 'README.md')
-      )
-    }
-  }
-
-  for (const file of candidates) {
-    if (fs.existsSync(file)) {
-      try {
-        const content = fs.readFileSync(file, 'utf-8')
-        const fmMatch = content.match(/^---\s*[\r\n]+([\s\S]*?)[\r\n]+---/)
-        if (fmMatch) {
-          const titleMatch = fmMatch[1].match(/^title:\s*(?:["'](.*?)["']|(.*))$/m)
-          const title = (titleMatch?.[1] || titleMatch?.[2])?.trim()
-          if (title) return title
-        }
-        const h1Match = content.match(/^#\s+(.*)$/m)
-        if (h1Match?.[1]) {
-          return h1Match[1].trim()
-        }
-      } catch {
-        // ignore read error
-      }
-    }
-  }
-  return undefined
-}
-
-// Convert VuePress docs sidebar structure to VitePress sidebar items
-function transformDocsSidebar(items: any[]): DefaultTheme.SidebarItem[] {
-  if (!Array.isArray(items)) return []
-  return items.map((item) => {
-    if (Array.isArray(item) && item.length === 2) {
-      const [p, title] = item
-      const link = p.startsWith('/') ? p : ('/docs/' + p).replace(/\/+/g, '/')
-      return { text: title, link }
-    }
-    if (typeof item === 'string') {
-      const p = item.trim()
-      const link = p === '' ? '/docs/' : (p.startsWith('/') ? p : ('/docs/' + p)).replace(/\/+/g, '/')
-      const slugText = p === '' ? 'Introduction' : p.split('/').filter(Boolean).pop()?.replace(/[_-]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
-      const text = getPageTitle(p) || slugText
-      return { text, link }
-    }
-    if (item && typeof item === 'object') {
-      const children = item.children || item.items
-      let collapsed: boolean | undefined = undefined
-      if (item.collapsable === false || item.collapsible === false) {
-        collapsed = item.collapsed !== undefined ? Boolean(item.collapsed) : undefined
-      } else if (item.collapsed !== undefined) {
-        collapsed = Boolean(item.collapsed)
-      } else if (item.expanded !== undefined) {
-        collapsed = !item.expanded
-      } else if (item.open !== undefined) {
-        collapsed = !item.open
-      } else if (item.initialOpen !== undefined) {
-        collapsed = !item.initialOpen
-      } else if (children) {
-        collapsed = true
-      }
-
-      const rawLink = item.path || item.link
-      const link = rawLink
-        ? /^https?:\/\//.test(rawLink)
-          ? rawLink
-          : rawLink.replace(/\/+/g, '/')
-        : undefined
-      const text = item.title || item.text || (link ? getPageTitle(link.replace(/^\/docs\/?/, '')) : undefined)
-
-      return {
-        text,
-        link,
-        items: children ? transformDocsSidebar(children) : undefined,
-        collapsed,
-      }
-    }
-    return item
-  })
-}
-
 // Convert VuePress sidebar structure to VitePress sidebar items
 function transformAddonSidebar(items: any[]): DefaultTheme.SidebarItem[] {
   if (!Array.isArray(items)) return []
@@ -163,7 +69,8 @@ function transformAddonSidebar(items: any[]): DefaultTheme.SidebarItem[] {
   })
 }
 
-const docsSidebar = transformDocsSidebar(safeRequire('./docs-sidebar.js', []))
+// openhab-docs provides the docs sidebar in the VitePress format
+const docsSidebar: DefaultTheme.SidebarItem[] = safeRequire('./docs-sidebar.js', [])
 const addonsBindings = transformAddonSidebar(safeRequire('./addons-bindings.js', []))
 const addonsIntegrations = transformAddonSidebar(safeRequire('./addons-integrations.js', []))
 const addonsAutomation = transformAddonSidebar(safeRequire('./addons-automation.js', []))
@@ -615,31 +522,5 @@ export default defineConfig({
         ? 'Latest'
         : 'Preview',
   } as DefaultTheme.Config & { docsVersion: string },
-  /**
-   * Converts Vuepress {@code frontmatter.meta} entries into Vitepress {@code frontmatter.head <meta>} tags.
-   * @param pageData
-   */
-  transformPageData(pageData) {
-    const meta = pageData.frontmatter?.meta
-    if (Array.isArray(meta)) {
-      pageData.frontmatter.head ??= []
-      for (const entry of meta) {
-        if (!entry || typeof entry !== 'object' || !entry.content) continue
-        const attrs: Record<string, string> = { content: String(entry.content) }
-        if (entry.property) {
-          attrs.property = String(entry.property)
-        } else if (entry.name) {
-          if (String(entry.name).startsWith('og:')) {
-            attrs.property = String(entry.name)
-          } else {
-            attrs.name = String(entry.name)
-          }
-        } else {
-          continue
-        }
-        pageData.frontmatter.head.push(['meta', attrs])
-      }
-    }
-  },
   buildEnd: genFeed
 })

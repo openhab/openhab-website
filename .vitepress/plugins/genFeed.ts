@@ -15,9 +15,7 @@ function findHeadMeta(post: any, key: string): string | undefined {
     )
     if (match?.[1]?.content) return match[1].content
   }
-  return post.frontmatter.meta?.find(
-    (m: any) => m.property === key || m.name === key
-  )?.content
+  return undefined
 }
 
 function resolveDescription(post: any): string {

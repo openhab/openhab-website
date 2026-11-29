@@ -35,7 +35,7 @@
               <div class="main">
                 <img
                   v-if="addon.logo"
-                  :src="withBase(addon.logo.replace('images/addons/', '/logos/'))"
+                  :src="withBase(addon.logo)"
                   :title="addon.label"
                   :alt="addon.label"
                 />
@@ -59,7 +59,7 @@
             <div class="main">
               <img
                 v-if="addon.logo"
-                :src="withBase(addon.logo.replace('images/addons/', '/logos/'))"
+                :src="withBase(addon.logo)"
                 :title="addon.label"
                 :alt="addon.label"
               />

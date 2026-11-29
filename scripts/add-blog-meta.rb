@@ -31,8 +31,8 @@ def process_file(src, dst)
   return File.write(dst, content) unless match
 
   frontmatter = YAML.safe_load(match[2], permitted_classes: [Date, Time]) || {}
-  # Leave posts that already have head: or meta: untouched
-  return File.write(dst, content) if frontmatter.key?("head") || frontmatter.key?("meta")
+  # Leave posts that already have head: untouched
+  return File.write(dst, content) if frontmatter.key?("head")
 
   og_title = frontmatter["title"].to_s.strip
   og_title = "openHAB" if og_title.empty?

@@ -10,8 +10,7 @@ const { frontmatter } = useData()
 
 const logoSrc = computed(() => {
   if (!frontmatter.value.logo) return null
-  const cleanPath = frontmatter.value.logo.replace('images/addons/', '/logos/')
-  return withBase(cleanPath)
+  return withBase(frontmatter.value.logo)
 })
 </script>
 
