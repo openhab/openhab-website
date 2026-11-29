@@ -14,10 +14,21 @@ require_relative "lib/website_utils"
 DOCS_REPO_URL = "https://github.com/openhab/openhab-docs"
 DOCS_REPO_BRANCH = ENV.fetch("OH_DOCS_VERSION", "final").then { |v| (v.count(".") == 1) ? "#{v}.0" : v }
 
-DOCS_SRC = Pathname(".vitepress/openhab-docs")
+DOCS_CLONE = Pathname(".vitepress/openhab-docs")
 DOCS_DST = Pathname("docs")
 ADDONS_DST = Pathname("addons")
 LOGOS_DST = Pathname("public/logos")
+
+# Maps the add-on folders of openhab-docs to their destination folders in the website
+ADDON_FOLDERS = {
+  "automation" => "automation",
+  "binding" => "bindings",
+  "integration" => "integrations",
+  "persistence" => "persistence",
+  "transformation" => "transformations",
+  "ui" => "ui",
+  "voice" => "voice"
+}.freeze
 
 $verbose = false
 
@@ -29,9 +40,13 @@ OptionParser.new do |opts|
     verbose "➡️ no-clone: existing clone will be used"
   end
 
-  opts.on("--pull-request PR_NUMBER", "Use a specific pull request from the openhab-docs repository instead of cloning a branch") do |pr_number|
-    options[:pull_request] = pr_number
-    verbose "➡️ PR ##{pr_number} will be used to build documentation"
+  opts.on("--docs-dir PATH", "Use a local openhab-docs checkout (e.g. your working tree) instead of cloning a branch") do |path|
+    options[:docs_dir] = Pathname(path).expand_path
+    verbose "➡️ docs-dir: #{options[:docs_dir]} will be used to build documentation"
+  end
+
+  opts.on("--skip-downloads", "Don't download the XSD files and the Javadoc") do
+    options[:skip_downloads] = true
   end
 
   opts.on("--verbose", "Run the script with verbose output") do
@@ -43,31 +58,29 @@ OptionParser.new do |opts|
   end
 end.parse!
 
-puts "➡️ Generating docs from openhab-docs branch '#{DOCS_REPO_BRANCH}'"
+if options[:docs_dir]
+  # A local checkout is never cleaned or cloned, only processed
+  DOCS_SRC = options[:docs_dir]
+  raise "Cannot find openhab-docs checkout at #{DOCS_SRC}." unless (DOCS_SRC / "scripts/prepare-docs.rb").exist?
 
-if options[:no_clone] && DOCS_SRC.exist?
-  puts "➡️ Re-using existing clone"
-else
-  puts "🧹 Cleaning #{DOCS_SRC} ..."
-  DOCS_SRC.rmtree if DOCS_SRC.exist?
-end
-
-if options[:pull_request]
-  DOCS_SRC.mkpath
-  checkout_pull_request(options[:pull_request], DOCS_SRC)
-elsif !DOCS_SRC.exist?
-  puts "➡️ Cloning repository #{DOCS_REPO_URL}/#{DOCS_REPO_BRANCH} into #{DOCS_SRC} 📦 ..."
-  `git clone --depth 1 --branch #{DOCS_REPO_BRANCH} #{DOCS_REPO_URL} #{DOCS_SRC}`
-end
-
-raise "Cannot find openhab-docs repository directory. Please check if cloning/checkout was successful." unless DOCS_SRC.exist?
-
-if options[:pull_request]
-  puts "➡️ Processing docs and addons for the pull request..."
+  puts "➡️ Generating docs from local openhab-docs checkout '#{DOCS_SRC}'"
   Dir.chdir(DOCS_SRC) do
-    # Run the prepare-docs.rb to generate processed docs
-    system("ruby scripts/prepare-docs.rb")
+    system("ruby scripts/prepare-docs.rb") || raise("Processing the docs with prepare-docs.rb failed.")
   end
+else
+  DOCS_SRC = DOCS_CLONE
+  puts "➡️ Generating docs from openhab-docs branch '#{DOCS_REPO_BRANCH}'"
+
+  if options[:no_clone] && DOCS_SRC.exist?
+    puts "➡️ Re-using existing clone"
+  else
+    puts "🧹 Cleaning #{DOCS_SRC} ..."
+    DOCS_SRC.rmtree if DOCS_SRC.exist?
+    puts "➡️ Cloning repository #{DOCS_REPO_URL}/#{DOCS_REPO_BRANCH} into #{DOCS_SRC} 📦 ..."
+    `git clone --depth 1 --branch #{DOCS_REPO_BRANCH} #{DOCS_REPO_URL} #{DOCS_SRC}`
+  end
+
+  raise "Cannot find openhab-docs repository directory. Please check if cloning was successful." unless DOCS_SRC.exist?
 end
 
 raise "Cannot find openhab-docs docs folder. Please check if the processing scripts ran successfully." unless (DOCS_SRC / "docs").exist?
@@ -92,18 +105,21 @@ end
 puts "➡️ Copying pre-processed docs from openhab-docs"
 FileUtils.cp_r(DOCS_SRC.join("docs/."), DOCS_DST)
 
-unless options[:pull_request]
-  ADDONS_DST.mkpath
-  # Map pre-processed addon folders to their correct destination names
-  FileUtils.cp_r(DOCS_SRC.join("addons/automation/."), ADDONS_DST.join("automation"))
-  FileUtils.cp_r(DOCS_SRC.join("addons/binding/."), ADDONS_DST.join("bindings"))
-  FileUtils.cp_r(DOCS_SRC.join("addons/integration/."), ADDONS_DST.join("integrations"))
-  FileUtils.cp_r(DOCS_SRC.join("addons/persistence/."), ADDONS_DST.join("persistence"))
-  FileUtils.cp_r(DOCS_SRC.join("addons/transformation/."), ADDONS_DST.join("transformations"))
-  FileUtils.cp_r(DOCS_SRC.join("addons/ui/."), ADDONS_DST.join("ui"))
-  FileUtils.rm_rf(ADDONS_DST.join("ui/org.openhab.ui"))
-  FileUtils.cp_r(DOCS_SRC.join("addons/voice/."), ADDONS_DST.join("voice"))
+puts "➡️ Copying docs sidebar navigation from openhab-docs"
+FileUtils.cp(DOCS_SRC / ".vuepress/docs-sidebar.js", ".vitepress/docs-sidebar.js")
+
+# Pre-processed add-on docs are only available if fetch-external-content was run, e.g. not for a local checkout
+puts "➡️ Copying pre-processed add-ons from openhab-docs"
+ADDONS_DST.mkpath
+ADDON_FOLDERS.each do |src, dst|
+  src_dir = DOCS_SRC / "addons" / src
+  if src_dir.directory?
+    FileUtils.cp_r(src_dir.join("."), ADDONS_DST / dst)
+  else
+    verbose "   ⏩ #{src_dir} not found - skipping"
+  end
 end
+FileUtils.rm_rf(ADDONS_DST.join("ui/org.openhab.ui"))
 
 # Write arrays of addons by type to include in VuePress config.js
 puts "➡️ Writing add-ons arrays to files for sidebar navigation"
@@ -129,42 +145,46 @@ if options[:prettify]
   system("npx prettier --write '.vitepress/addons-*.js' --print-width 300") # Format the generated JS files
 end
 
-puts "➡️ Fetching the latest XSD files"
-SCHEMAS = [
-  "https://raw.githubusercontent.com/openhab/openhab-core/main/bundles/org.openhab.core.addon/schema/addon-1.0.0.xsd",
-  "https://raw.githubusercontent.com/openhab/openhab-core/main/bundles/org.openhab.core.addon/schema/addon-info-list-1.0.0.xsd",
-  "https://raw.githubusercontent.com/openhab/openhab-core/main/bundles/org.openhab.core.thing/schema/update/update-description-1.0.0.xsd",
-  "https://raw.githubusercontent.com/openhab/openhab-core/main/bundles/org.openhab.core.thing/schema/thing/thing-description-1.0.0.xsd",
-  "https://raw.githubusercontent.com/openhab/openhab-core/main/bundles/org.openhab.core.config.core/schema/config-description-1.0.0.xsd"
-].freeze
+if options[:skip_downloads]
+  puts "⏩ Skipping XSD and Javadoc downloads"
+else
+  puts "➡️ Fetching the latest XSD files"
+  SCHEMAS = [
+    "https://raw.githubusercontent.com/openhab/openhab-core/main/bundles/org.openhab.core.addon/schema/addon-1.0.0.xsd",
+    "https://raw.githubusercontent.com/openhab/openhab-core/main/bundles/org.openhab.core.addon/schema/addon-info-list-1.0.0.xsd",
+    "https://raw.githubusercontent.com/openhab/openhab-core/main/bundles/org.openhab.core.thing/schema/update/update-description-1.0.0.xsd",
+    "https://raw.githubusercontent.com/openhab/openhab-core/main/bundles/org.openhab.core.thing/schema/thing/thing-description-1.0.0.xsd",
+    "https://raw.githubusercontent.com/openhab/openhab-core/main/bundles/org.openhab.core.config.core/schema/config-description-1.0.0.xsd"
+  ].freeze
 
-SCHEMAS.each do |url|
-  filename = File.basename(URI.parse(url).path)
-  dest_path = "public/schemas/#{filename}"
-  puts "   ↪️ Fetching #{dest_path}"
-  URI.open(url) do |remote_file|
-    File.binwrite(dest_path, remote_file.read)
+  SCHEMAS.each do |url|
+    filename = File.basename(URI.parse(url).path)
+    dest_path = "public/schemas/#{filename}"
+    puts "   ↪️ Fetching #{dest_path}"
+    URI.open(url) do |remote_file|
+      File.binwrite(dest_path, remote_file.read)
+    end
   end
-end
 
-# Clean-Ups required for repeated local build
-verbose "🧹 Cleaning existing JavaDoc ..."
-FileUtils.rm Dir.glob("javadoc-latest.*"), force: true
-FileUtils.rm_rf("public/javadoc/latest")
+  # Clean-Ups required for repeated local build
+  verbose "🧹 Cleaning existing JavaDoc ..."
+  FileUtils.rm Dir.glob("javadoc-latest.*"), force: true
+  FileUtils.rm_rf("public/javadoc/latest")
 
-# Publish latest Javadoc
-puts "➡️ Downloading and extracting latest Javadoc from Jenkins"
-begin
-  `wget -nv https://ci.openhab.org/job/openHAB-JavaDoc/lastSuccessfulBuild/artifact/target/javadoc-latest.tgz`
-  if File.exist?("javadoc-latest.tgz")
-    `tar xzvf javadoc-latest.tgz --strip 2 && mv apidocs/ public/javadoc/latest`
-    FileUtils.rm "javadoc-latest.tgz"
-    puts "✅ Downloaded and extracted Javadoc"
-  else
-    puts "⚠️ Could not download Javadoc - skipping"
+  # Publish latest Javadoc
+  puts "➡️ Downloading and extracting latest Javadoc from Jenkins"
+  begin
+    `wget -nv https://ci.openhab.org/job/openHAB-JavaDoc/lastSuccessfulBuild/artifact/target/javadoc-latest.tgz`
+    if File.exist?("javadoc-latest.tgz")
+      `tar xzvf javadoc-latest.tgz --strip 2 && mv apidocs/ public/javadoc/latest`
+      FileUtils.rm "javadoc-latest.tgz"
+      puts "✅ Downloaded and extracted Javadoc"
+    else
+      puts "⚠️ Could not download Javadoc - skipping"
+    end
+  rescue => e
+    puts "⚠️ Javadoc download failed: #{e.message} - skipping"
   end
-rescue => e
-  puts "⚠️ Javadoc download failed: #{e.message} - skipping"
 end
 
 # Copy the thing-types.json file to the proper location

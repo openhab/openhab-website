@@ -7,5 +7,6 @@ dist
 openhab-docs
 
 # External contents
-addons-*
+addons-*.js
+docs-sidebar.js
 thing-types.json
