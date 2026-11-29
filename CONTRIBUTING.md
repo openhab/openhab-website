@@ -54,20 +54,28 @@ To run the website on your local machine on a development server with live reloa
 As the compilation can take a few minutes due to the size of the docs, wait for the "VuePress dev server listening at <http://localhost:8080> (or another available port)" message.
 When loading the website in the browser it may take a few seconds until it finally appears.
 
-### Build documentation from PR
+### Build documentation from a local openhab-docs checkout
 
-In special situations; e.g. if you make changes in the documentation repository that might impact the website build, it is possible to build the website from a PR.
+If you make changes in the documentation repository that might impact the website build, you can build the website from a local checkout of [openhab-docs](https://github.com/openhab/openhab-docs), including uncommitted changes.
 This makes it possible to verify that your proposed changes do not have negative side effects:
 
 ```bash
-ARGUMENTS="--pull-request 2272" npm run build-local
+ARGUMENTS="--docs-dir ../openhab-docs --skip-downloads" npm run build-local
 ```
+
+`--docs-dir` runs the `prepare-docs.rb` script of the checkout and uses its output; the checkout is never cleaned or cloned.
+
+To build an openhab-docs pull request, check it out first, e.g. with `gh pr checkout 2272` inside your openhab-docs clone.
+
+> [!TIP]
+> openhab-docs provides a wrapper around this (`npm run preview` in openhab-docs), which also clones the website and syncs your changes while you edit.
 
 Available ARGUMENTS:
 
 - `--verbose`
-- `--no-clone`
-- `--pull-request #`
+- `--no-clone`: re-use an existing clone in `.vitepress/openhab-docs` instead of cloning again
+- `--docs-dir PATH`: use a local openhab-docs checkout instead of cloning a branch
+- `--skip-downloads`: don't download the XSD files and the Javadoc
 
 ## Building the final website
 

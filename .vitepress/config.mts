@@ -32,8 +32,7 @@ function safeRequire(filePath: string, fallback: any = []) {
 function getPageTitle(relPath: string): string | undefined {
   const cleanPath = relPath.replace(/^\/+/, '').replace(/\/+$/, '')
   const roots = [
-    path.resolve(__dirname, '../docs'),
-    path.resolve(__dirname, 'openhab-docs/docs')
+    path.resolve(__dirname, '../docs')
   ]
 
   const candidates: string[] = []
@@ -164,7 +163,7 @@ function transformAddonSidebar(items: any[]): DefaultTheme.SidebarItem[] {
   })
 }
 
-const docsSidebar = transformDocsSidebar(safeRequire('./openhab-docs/.vuepress/docs-sidebar.js', []))
+const docsSidebar = transformDocsSidebar(safeRequire('./docs-sidebar.js', []))
 const addonsBindings = transformAddonSidebar(safeRequire('./addons-bindings.js', []))
 const addonsIntegrations = transformAddonSidebar(safeRequire('./addons-integrations.js', []))
 const addonsAutomation = transformAddonSidebar(safeRequire('./addons-automation.js', []))
@@ -614,7 +613,7 @@ export default defineConfig({
       ? 'Stable'
       : process.env.OH_DOCS_VERSION === 'final'
         ? 'Latest'
-        : 'Pull Request',
+        : 'Preview',
   } as DefaultTheme.Config & { docsVersion: string },
   /**
    * Converts Vuepress {@code frontmatter.meta} entries into Vitepress {@code frontmatter.head <meta>} tags.

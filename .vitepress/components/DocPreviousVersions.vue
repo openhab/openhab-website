@@ -35,7 +35,7 @@ import { data as versionsData } from '../loaders/versions.data'
 
 const { page, theme } = useData()
 
-const currentVersion = computed(() => (theme.value as any).docsVersion || 'Pull Request')
+const currentVersion = computed(() => (theme.value as any).docsVersion || 'Preview')
 const stableVersion = computed(() => versionsData.currentVersion)
 const latestVersion = computed(() => versionsData.currentSnapshotVersion)
 const previousVersions = computed(() => versionsData.previousVersions)
