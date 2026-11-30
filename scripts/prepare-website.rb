@@ -162,4 +162,15 @@ else
   puts "⏩ Thing Types not found - skipping"
 end
 
+# Copy the Z-Wave device docs, which are served as static files and rendered by the ThingDocRenderer
+zwave_devices_src = DOCS_SRC / ".vitepress/zwave-devices"
+zwave_devices_dst = Pathname("public/zwave-devices")
+FileUtils.rm_rf(zwave_devices_dst)
+if zwave_devices_src.directory?
+  FileUtils.cp_r(zwave_devices_src, zwave_devices_dst)
+  puts "✅ Copied Z-Wave device docs"
+else
+  puts "⏩ Z-Wave device docs not found - skipping"
+end
+
 puts "✅ Website prepared"

@@ -36,6 +36,8 @@ export default defineConfig({
   title: 'openHAB',
   description: 'openHAB - a vendor and technology agnostic open source automation software for your home',
   ignoreDeadLinks: true,
+  // The Z-Wave device docs are static files rendered by the ThingDocRenderer, not pages
+  srcExclude: ['public/zwave-devices/**'],
   head: [
     ['meta', { name: 'viewport', content: 'width=device-width, initial-scale=1' }],
     ['link', { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
