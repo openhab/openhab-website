@@ -7,6 +7,7 @@ import { ref, onMounted } from 'vue'
 import { withBase } from 'vitepress'
 
 const rendered = ref('Please wait...')
+const backlink = `<p><a href="${withBase('/addons/bindings/zwave/doc/things.html')}">← Back to the list of supported things</a></p>`
 
 onMounted(async () => {
   try {
@@ -32,14 +33,16 @@ onMounted(async () => {
 
     const resp = await fetch(url)
     if (resp.status >= 300) {
-      rendered.value = `Cannot render ${url}: ${resp.statusText}`
+      rendered.value = backlink + md.utils.escapeHtml(`Cannot render ${url}: ${resp.statusText}`)
     } else {
       let text = await resp.text()
       text = text.replace(/---[\s\S]*?.*%}/gm, '')
-      rendered.value = md.render(text)
+      // Place the backlink to the things list under the heading of the device doc
+      const html = md.render(text)
+      rendered.value = html.includes('</h1>') ? html.replace('</h1>', '</h1>' + backlink) : backlink + html
     }
   } catch (e: any) {
-    rendered.value = `Cannot render: ${e?.message || e}`
+    rendered.value = backlink + `Cannot render: ${e?.message || e}`
   }
 })
 </script>
