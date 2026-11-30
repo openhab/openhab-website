@@ -7,7 +7,6 @@ require "fileutils"
 require "pathname"
 require "uri"
 require "open-uri"
-require "json"
 
 require_relative "lib/website_utils"
 
@@ -18,17 +17,6 @@ DOCS_CLONE = Pathname(".vitepress/openhab-docs")
 DOCS_DST = Pathname("docs")
 ADDONS_DST = Pathname("addons")
 LOGOS_DST = Pathname("public/logos")
-
-# Maps the add-on folders of openhab-docs to their destination folders in the website
-ADDON_FOLDERS = {
-  "automation" => "automation",
-  "binding" => "bindings",
-  "integration" => "integrations",
-  "persistence" => "persistence",
-  "transformation" => "transformations",
-  "ui" => "ui",
-  "voice" => "voice"
-}.freeze
 
 $verbose = false
 
@@ -51,10 +39,6 @@ OptionParser.new do |opts|
 
   opts.on("--verbose", "Run the script with verbose output") do
     $verbose = true
-  end
-
-  opts.on("--prettify", "Run Prettier to format the generated JS files") do
-    options[:prettify] = true
   end
 end.parse!
 
@@ -106,43 +90,25 @@ puts "➡️ Copying pre-processed docs from openhab-docs"
 FileUtils.cp_r(DOCS_SRC.join("docs/."), DOCS_DST)
 
 puts "➡️ Copying docs sidebar navigation from openhab-docs"
-FileUtils.cp(DOCS_SRC / ".vuepress/docs-sidebar.js", ".vitepress/docs-sidebar.js")
+FileUtils.cp(DOCS_SRC / ".vitepress/docs-sidebar.js", ".vitepress/docs-sidebar.js")
 
-# Pre-processed add-on docs are only available if fetch-external-content was run, e.g. not for a local checkout
-puts "➡️ Copying pre-processed add-ons from openhab-docs"
-ADDONS_DST.mkpath
-ADDON_FOLDERS.each do |src, dst|
-  src_dir = DOCS_SRC / "addons" / src
-  if src_dir.directory?
-    FileUtils.cp_r(src_dir.join("."), ADDONS_DST / dst)
-  else
-    verbose "   ⏩ #{src_dir} not found - skipping"
-  end
-end
-FileUtils.rm_rf(ADDONS_DST.join("ui/org.openhab.ui"))
-
-# Write arrays of addons by type to include in VuePress config.js
-puts "➡️ Writing add-ons arrays to files for sidebar navigation"
-%w[bindings persistence automation integrations transformations voice ui].each do |type|
-  type_dir = ADDONS_DST / type
-
-  module_exports = []
-  if type_dir.directory?
-    module_exports = type_dir.children.select(&:directory?)
-                             .filter_map { |dir| extract_addon_metadata(dir, type) }
-                             .sort_by { |_, title, _| title.downcase }
-                             .map { |path, title, children| create_addon_entry(path, title, children) }
-  end
-
-  dest_file = ".vitepress/addons-#{type}.js"
-  puts "   ↪️ Writing #{dest_file} (#{module_exports.size} items)"
-  File.write(dest_file, "module.exports = #{JSON.generate(module_exports)}")
+# Pre-processed add-on docs are only available if fetch-external-content was run, e.g. not for a local checkout.
+# Their folders are named like the add-on URLs, e.g. addons/bindings/.
+if (DOCS_SRC / "addons").directory?
+  puts "➡️ Copying pre-processed add-ons from openhab-docs"
+  FileUtils.cp_r(DOCS_SRC.join("addons/."), ADDONS_DST)
+else
+  verbose "   ⏩ #{DOCS_SRC / "addons"} not found - skipping"
 end
 
-if options[:prettify]
-  # Make it easier to read the generated JS files during development
-  puts "➡️ Formatting the generated sidebar navigation files"
-  system("npx prettier --write '.vitepress/addons-*.js' --print-width 300") # Format the generated JS files
+# The add-ons sidebar is only available if fetch-external-content was run, e.g. not for a local checkout
+addons_sidebar = DOCS_SRC / ".vitepress/addons-sidebar.js"
+if addons_sidebar.exist?
+  puts "➡️ Copying add-ons sidebar navigation from openhab-docs"
+  FileUtils.cp(addons_sidebar, ".vitepress/addons-sidebar.js")
+else
+  verbose "   ⏩ #{addons_sidebar} not found - skipping"
+  FileUtils.rm_f(".vitepress/addons-sidebar.js")
 end
 
 if options[:skip_downloads]
@@ -188,7 +154,7 @@ else
 end
 
 # Copy the thing-types.json file to the proper location
-thing_types_src = DOCS_SRC / ".vuepress/thing-types.json"
+thing_types_src = DOCS_SRC / ".vitepress/thing-types.json"
 if thing_types_src.exist?
   FileUtils.cp(thing_types_src, "public/thing-types.json")
   puts "✅ Copied Thing Types"

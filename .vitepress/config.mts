@@ -28,56 +28,9 @@ function safeRequire(filePath: string, fallback: any = []) {
   return fallback
 }
 
-// Convert VuePress sidebar structure to VitePress sidebar items
-function transformAddonSidebar(items: any[]): DefaultTheme.SidebarItem[] {
-  if (!Array.isArray(items)) return []
-  return items.map((item) => {
-    if (Array.isArray(item) && item.length === 2) {
-      const [p, title] = item
-      const link = p.startsWith('/') ? p : `/addons/${p}`
-      return { text: title, link }
-    }
-    if (typeof item === 'string') {
-      const link = item.startsWith('/') ? item : `/addons/${item}`
-      return { text: item, link }
-    }
-    if (item && typeof item === 'object') {
-      const children = item.children || item.items
-      let collapsed: boolean | undefined = undefined
-      if (item.collapsable === false || item.collapsible === false) {
-        collapsed = item.collapsed !== undefined ? Boolean(item.collapsed) : undefined
-      } else if (item.collapsed !== undefined) {
-        collapsed = Boolean(item.collapsed)
-      } else if (item.expanded !== undefined) {
-        collapsed = !item.expanded
-      } else if (item.open !== undefined) {
-        collapsed = !item.open
-      } else if (item.initialOpen !== undefined) {
-        collapsed = !item.initialOpen
-      } else if (children) {
-        collapsed = true
-      }
-
-      return {
-        text: item.title || item.text,
-        link: item.path || item.link,
-        items: children ? transformAddonSidebar(children) : undefined,
-        collapsed,
-      }
-    }
-    return item
-  })
-}
-
-// openhab-docs provides the docs sidebar in the VitePress format
+// openhab-docs provides the docs and add-ons sidebars in the VitePress format
 const docsSidebar: DefaultTheme.SidebarItem[] = safeRequire('./docs-sidebar.js', [])
-const addonsBindings = transformAddonSidebar(safeRequire('./addons-bindings.js', []))
-const addonsIntegrations = transformAddonSidebar(safeRequire('./addons-integrations.js', []))
-const addonsAutomation = transformAddonSidebar(safeRequire('./addons-automation.js', []))
-const addonsPersistence = transformAddonSidebar(safeRequire('./addons-persistence.js', []))
-const addonsTransformations = transformAddonSidebar(safeRequire('./addons-transformations.js', []))
-const addonsVoice = transformAddonSidebar(safeRequire('./addons-voice.js', []))
-const addonsUi = transformAddonSidebar(safeRequire('./addons-ui.js', []))
+const addonsSidebar: DefaultTheme.SidebarItem[] = safeRequire('./addons-sidebar.js', [])
 
 export default defineConfig({
   title: 'openHAB',
@@ -506,15 +459,7 @@ export default defineConfig({
           ],
         },
       ],
-      '/addons/': [
-        { text: 'Bindings', collapsed: false, items: addonsBindings },
-        { text: 'System Integrations', collapsed: true, items: addonsIntegrations },
-        { text: 'Automation', collapsed: true, items: addonsAutomation },
-        { text: 'Data Persistence', collapsed: true, items: addonsPersistence },
-        { text: 'Data Transformation', collapsed: true, items: addonsTransformations },
-        { text: 'Voice', collapsed: true, items: addonsVoice },
-        { text: 'User Interface', collapsed: true, items: addonsUi },
-      ],
+      '/addons/': addonsSidebar,
     },
     docsVersion: process.env.OH_DOCS_VERSION === 'final-stable'
       ? 'Stable'
