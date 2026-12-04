@@ -11,7 +11,7 @@ initial_gallery:
   io:
     title: "System Integrations"
     description: "System integrations expose openHAB to external systems."
-    featured: ["homekit", "hueemulation", "openhabcloud"]
+    featured: ["homekit", "mcp", "openhabcloud", "yamlcomposer"]
   automation:
      title: "Automation"
      description: "Automation add-ons extend the functionality of the rule engine, such as additional choices of scripting languages."
@@ -19,7 +19,7 @@ initial_gallery:
   persistence:
     title: "Data Persistence"
     description: "Persistence services allow openHAB to store time series data for history-based actions or statistics."
-    featured: ["rrd4j", "influxdb", "jdbc", "mysql", "mongodb"]
+    featured: ["rrd4j", "mapdb", "influxdb", "jdbc"]
   transform:
     title: "Data Transformation"
     description: "Transformations are used to translate between technical and human-readable values for items."
@@ -27,7 +27,7 @@ initial_gallery:
   voice:
     title: "Voice"
     description: "These add-ons provide voice enabling features, such as text-to-speech, speech-to-text etc."
-    featured: ["whisperstt", "voskstt", "pipertts", "mactts"]
+    featured: ["microwakewordks", "whisperstt", "voskstt", "pipertts"]
   ui:
     title: "User Interface"
     description: "These add-ons allow users to interact with openHAB using additional user interfaces."
