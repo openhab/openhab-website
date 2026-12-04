@@ -2,7 +2,7 @@ GEM
   remote: https://rubygems.org/
   specs:
     ast (2.4.3)
-    json (2.19.5)
+    json (2.19.9)
     language_server-protocol (3.17.0.5)
     parallel (1.28.0)
     parser (3.3.11.1)
