@@ -3,7 +3,7 @@ sidebar: false
 layout: AboutPage
 title: Download openHAB
 currentVersion: 5.2.5
-currentMilestoneVersion: 5.3.0.M5
+currentMilestoneVersion: 5.3.0.M6
 currentSnapshotVersion: 5.3.0-SNAPSHOT
 previousVersions:
   - version: "5.1"
