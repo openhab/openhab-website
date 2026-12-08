@@ -9,7 +9,7 @@
   "dependencies": {
     "@lucien144/vue3-parallaxy": "^0.1.2",
     "headroom.js": "^0.12.0",
-    "markdown-it": "^14.1.0"
+    "markdown-it": "^14.3.3"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
