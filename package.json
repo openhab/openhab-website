@@ -18,7 +18,7 @@
     "fs-extra": "^11.3.0",
     "vite-plugin-static-copy": "^2.3.1",
     "vitepress": "^1.6.4",
-    "vitepress-plugin-tabs": "^0.5.0",
+    "vitepress-plugin-tabs": "^0.9.1",
     "vue": "^3.5.40"
   },
   "scripts": {
