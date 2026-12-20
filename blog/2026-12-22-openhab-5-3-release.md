@@ -121,9 +121,57 @@ TODO
 
 ## Add-on Enhancements
 
-openHAB 5.3 ships with TODO new add-ons:
+<!--
+  New add-ons: bundles present in the 5.3.0.RC1 tag but not in the 5.2.0 tag of openhab-addons:
+    comm -13 <(git ls-tree --name-only 5.2.0 bundles/ | sort) <(git ls-tree --name-only 5.3.0.RC1 bundles/ | sort)
+  Cross-checked with merged PRs in the 5.3 milestone labelled "new binding", "new io", "new automation", "new persistence" or "new voice" (40 PRs):
+    https://github.com/openhab/openhab-addons/pulls?q=is%3Apr+is%3Amerged+milestone%3A5.3+label%3A%22new+binding%22%2C%22new+io%22%2C%22new+automation%22%2C%22new+persistence%22%2C%22new+voice%22
+  Descriptions based on each add-on's addon.xml / README.md.
+-->
 
-- [TODO Binding](/addons/bindings/TODO/): TODO
+openHAB 5.3 ships with 41 new add-ons:
+
+- [3D Printer Binding](/addons/bindings/threedprinter/): Monitors and controls local 3D printers running PrusaLink, Klipper/Moonraker, or OctoPrint.
+- [Anker SOLIX Modbus Binding](/addons/bindings/modbus.ankersolix/): Integrates Anker SOLIX devices with officially exposed Modbus profiles as a Modbus sub-binding.
+- [Apple TV Binding](/addons/bindings/atv/): Controls Apple TV and AirPlay devices over AirPlay, Companion, MRP, and RAOP.
+- [ATAG ONE Binding](/addons/bindings/atagone/): Integrates the ATAG ONE smart thermostat via its local LAN API, without any cloud connection.
+- [BMW CarData Binding](/addons/bindings/bmwcardata/): Provides the telematic data of BMW and MINI vehicles through BMW CarData, the official BMW Group service.
+- [BYD Battery-Box Binding](/addons/bindings/bydbatterybox/): Reads status, cell voltages, cell temperatures, and event logs of BYD Battery-Box Premium HVS/HVM home batteries over the local network.
+- [CalDAV Binding](/addons/bindings/caldav/): Connects openHAB directly to CalDAV servers and exposes calendar events from configurable time ranges.
+- [Candy Binding](/addons/bindings/candy/): Monitors Candy Bianca washing machines over the local simply-Fi Wi-Fi connection.
+- [Dreame Binding](/addons/bindings/dreame/): Integrates Dreame and MOVA robotic lawn mowers and Dreame robotic vacuums through their cloud services.
+- [E3/DC Binding](/addons/bindings/e3dc/): Integrates E3/DC home power plants.
+- [EEBus Integration](/addons/integrations/eebus/): Exposes openHAB as an EEBus Controllable System, so a smart-meter CLS gateway or energy management system can issue LPC/LPP power limits onto tagged Items.
+- [Emerald Binding](/addons/bindings/emerald/): Monitors and controls heat pump hot water systems of the Australian brand Emerald.
+- [Energy-Charts Binding](/addons/bindings/energycharts/): Retrieves day-ahead electricity prices for European bidding zones from [Energy-Charts](https://www.energy-charts.info/).
+- [EyeOnWater Binding](/addons/bindings/eyeonwater/): Retrieves water meter readings from the EyeOnWater service.
+- [GME Binding](/addons/bindings/gme/): Provides electricity market prices from the Italian Gestore dei Mercati Energetici (GME).
+- [Hager Flow Modbus Binding](/addons/bindings/modbus.hager/): Integrates the Hager Flow energy management system, including its charging stations, battery storage, power meters, and SG-Ready devices, over Modbus.
+- [Home Assistant Bridge Binding](/addons/bindings/hassbridge/): Brings Home Assistant devices and entities into openHAB as native Things and Items.
+- [HTTP Hook Binding](/addons/bindings/httphook/): Exposes configurable HTTP endpoints backed by transformations.
+- [LG Horizon Binding](/addons/bindings/lghorizon/): Integrates TV set-top boxes based on the LG Horizon platform.
+- [LOQED Binding](/addons/bindings/loqed/): Controls LOQED Touch and LOQED Pure smart locks.
+- [Mi Flora Binding](/addons/bindings/bluetooth.miflora/): Reads the Xiaomi Mi Flora plant sensor from its Bluetooth broadcasts, without any app, account, or cloud service.
+- [microWakeWord Keyword Spotter](/addons/voice/microwakewordks/): Spots wake words offline with microWakeWord, the wake word detector of ESPHome voice devices.
+- [MotionBlinds Binding](/addons/bindings/motionblinds/): Controls Wi-Fi motors of Motion Blinds, Dooya, and other brands using the Connector app via the local network API.
+- [myVAILLANT Binding](/addons/bindings/myvaillant/): Controls Vaillant heat pumps and heating systems with a sensoCOMFORT (VRC720) controller through the myVAILLANT cloud.
+- [NAD Binding](/addons/bindings/nadavr/): Controls NAD surround sound receivers and tuners over Ethernet or a serial-to-Ethernet converter.
+- [Norman Smart Motorization Binding](/addons/bindings/norman/): Controls Norman ShadeAuto motorized shades via their local hub API.
+- [OCPP Binding](/addons/bindings/ocpp/): Acts as an OCPP central system to connect OCPP 1.6-J EV chargers to openHAB.
+- [OpenTelemetry Integration](/addons/integrations/opentelemetry/): Forwards openHAB logs, metrics, and traces to an OpenTelemetry collector.
+- [Optimal Window Automation](/addons/automation/optimalwindow/): Finds the best time window in any forecast time series, e.g. electricity prices, CO₂ intensity, or PV forecast, to run devices during the cheapest, cleanest, or sunniest period.
+- [Peblar Binding](/addons/bindings/peblar/): Integrates the Peblar EV charger using its local web API.
+- [Philips Air Purifier Binding](/addons/bindings/philipsair/): Monitors and controls Philips air purifiers and humidifiers over the local network.
+- [Pleos Binding](/addons/bindings/pleos/): Provides access to Hyundai, Kia, and Genesis vehicles in the EU via the Pleos API.
+- [Plivo Binding](/addons/bindings/plivo/): Integrates with Plivo to send and receive SMS, MMS, and WhatsApp messages, and make and receive voice calls with text-to-speech and DTMF input.
+- [Rachio Binding](/addons/bindings/rachio/): Integrates Rachio irrigation controllers and Smart Hose Timers through the Rachio cloud APIs.
+- [TailWind Binding](/addons/bindings/tailwind/): Controls garage doors through the local API of TailWind smart garage controllers.
+- [Tedee Binding](/addons/bindings/tedee/): Integrates Tedee bridges and locks locally, with optional cloud connectivity.
+- [Transit Binding](/addons/bindings/transit/): Provides public transit information and real-time departures from the Transit API.
+- [VELUX ACTIVE Binding](/addons/bindings/veluxactive/): Connects to VELUX ACTIVE with NETATMO.
+- [VictoriaMetrics Persistence Service](/addons/persistence/victoriametrics/): Stores Item states in the VictoriaMetrics time-series database.
+- [Volvo Cars Binding](/addons/bindings/volvocars/): Integrates Volvo cars using the official Volvo Cars Connected Vehicle, Energy, and Location APIs.
+- [Windhager Binding](/addons/bindings/windhager/): Connects to Windhager BioWin 2 heating systems over the local network.
 
 Beyond new additions, several existing bindings received massive improvements:
 
