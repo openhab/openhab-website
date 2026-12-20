@@ -34,9 +34,13 @@ With that being said, we again want to share some statistics that show the progr
   Pull requests: https://github.com/florian-h05/github-stats?tab=readme-ov-file#pull_request_stats
     npm run main -- pull_request_stats -- --owner=openhab --repo=<repo> --milestone=5.3
     => merged PRs in the 5.3 milestone, enhancements/bug fixes counted by the "enhancement"/"bug" labels
+  Re-checked on 2026-12-20 via the GitHub search API after missing milestones were fixed:
+    https://github.com/search?type=pullrequests&q=repo%3Aopenhab%2F<repo>+is%3Apr+is%3Amerged+milestone%3A5.3 (+ label:enhancement / label:bug)
+    All of them were merged between the 5.2.0 and 5.3.0.RC1 tags. Remaining merged PRs in that window without a milestone carry
+    neither the "enhancement" nor the "bug" label (openhab-addons: 3 test/build/docs PRs, openhab-webui: 67 dependency/CI/translation PRs).
     openhab-core:   303 PRs, 65 enhancement, 74 bug
-    openhab-addons: 1210 PRs, 336 enhancement, 491 bug
-    openhab-webui:  251 PRs, 66 enhancement, 75 bug
+    openhab-addons: 1222 PRs, 340 enhancement, 495 bug
+    openhab-webui:  255 PRs, 66 enhancement, 75 bug
 
   Lines of new code: net changed lines (additions - deletions) between the 5.2.0 and 5.3.0.RC1 tags on GitHub,
   counted from the compare API diff (gh api -H "Accept: application/vnd.github.diff" repos/openhab/<repo>/compare/5.2.0...5.3.0.RC1 | git apply --numstat):
@@ -57,8 +61,8 @@ Altogether, 204 contributors poured their efforts into a whopping 2,956 commits 
 This release includes impactful work across every part of the ecosystem:
 
 - **[Core](https://github.com/openhab/openhab-core)**: 303 pull requests, including 65 enhancements and 74 bug fixes, adding 48,278 lines of new code.
-- **[Add-ons](https://github.com/openhab/openhab-addons)**: 1,210 pull requests, including 336 enhancements and 491 bug fixes, resulting in 620,334 lines of new code.
-- **[UIs](https://github.com/openhab/openhab-webui)**: 251 pull requests, including 66 enhancements and 75 bug fixes, totaling 20,235 lines of new code.
+- **[Add-ons](https://github.com/openhab/openhab-addons)**: 1,222 pull requests, including 340 enhancements and 495 bug fixes, resulting in 620,334 lines of new code.
+- **[UIs](https://github.com/openhab/openhab-webui)**: 255 pull requests, including 66 enhancements and 75 bug fixes, totaling 20,235 lines of new code.
 
 Countless [other repositories](https://github.com/openhab) - from documentation and automation helper libraries to our mobile apps - also received a steady stream of contributions too extensive to list individually.
 
