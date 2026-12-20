@@ -16,7 +16,8 @@ TODO: Intro — repeat the excerpt.
 But that's not all!
 Following the release of [openHAB 5.2](/blog/2026-07-05-openhab-5-2-release.html) this summer, TODO: what this release focuses on.
 
-TODO: Breaking changes / upgrade notes.
+Under the hood, openHAB 5.3 takes a big step: we have moved the runtime to a **new technical foundation** based on Apache Karaf 4.5, Jetty 12 and Jakarta EE 10.
+For users, this change is mostly invisible, but **add-ons installed from the Marketplace or manually may need an update** - please read [A New Technical Foundation](#a-new-technical-foundation) before you upgrade.
 Please review our [**official release notes**](https://github.com/openhab/openhab-distro/releases/tag/5.3.0) to learn about all breaking changes, new add-ons, enhancements, and fixes.
 
 With that being said, we again want to share some statistics that show the progress in numbers and highlight some of the new features that you should not miss.
@@ -110,6 +111,37 @@ TODO
 ## Core Runtime Enhancements
 
 TODO
+
+### A New Technical Foundation
+
+_Holger Friedrich ([@holgerfriedrich](https://github.com/holgerfriedrich)), openHAB Maintainer_
+
+openHAB is built on several well-established open-source projects:
+[Apache Karaf](https://karaf.apache.org/) is the runtime that installs and starts the add-ons,
+and [Jetty](https://jetty.org/) is the web server behind Main UI and the REST API.
+With openHAB 5.3, we have moved to their current versions, **Apache Karaf 4.5** and **Jetty 12**, together with the switch to **Jakarta EE 10**.
+The REST API is now provided by the [Eclipse OSGi Technology REST Whiteboard](https://github.com/eclipse-osgi-technology/jakartarest-osgi) with **Jersey 3**, replacing Apache Aries and Apache CXF.
+JSON and YAML processing has moved to **Jackson 3** as well.
+
+Why did we do this?
+Some of the previous versions, most notably Jetty 9, have reached their end of life and no longer receive security fixes, and more and more libraries used by our add-ons require the new ones.
+This upgrade keeps openHAB secure and maintainable for the years to come.
+It also paves the way for **Java 25**:
+Java 21 remains the default for openHAB 5.3, but it can already be used with Java 25, and openHABian lets you install it from the "openHAB Related" menu of its configuration tool.
+
+For you as a user, the switch should be mostly invisible:
+your Things, Items, rules and UI pages are carried over as usual, and all add-ons that ship with openHAB have been migrated.
+As a huge number of add-ons had to be adapted, not all of them could be tested with real devices yet.
+Please help us by confirming in our [tracking issue](https://github.com/openhab/openhab-addons/issues/22443) that your add-ons work, and report problems on GitHub or in our community forum.
+
+#### What This Means for Marketplace Add-ons
+
+Add-ons that are **not part of the official distribution**, i.e. from the [Community Marketplace](https://community.openhab.org/c/marketplace/69) or installed manually as JAR or KAR files, need to be built for the new foundation.
+Many of those built for openHAB 5.2 or earlier will not start on openHAB 5.3, even if their Marketplace entry claims compatibility with all 5.x versions.
+Widgets, rule templates and Blockly libraries are **not** affected.
+
+Before you upgrade, check the community topics of such add-ons for a version built for openHAB 5.3, and consider waiting if you depend on one that has not been updated yet.
+Add-on developers can find the required changes in our [migration guide](https://community.openhab.org/t/announcement-migration-to-jakarta-ee-10-jetty-12-jersey-3-x-karaf-4-5/171052).
 
 ### TODO: Core Feature
 
