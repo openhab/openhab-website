@@ -289,6 +289,11 @@ What gets better:
 - **Vacuum Cleaners:** Roborock map download fixed, map selection, and corrected cleaning modes.
 - **Reliability:** the online status of your Thing no longer depends on the cloud when you use a direct connection, and commands with text or several values are sent correctly, e.g. to support sending recipes to your air fryer.
 
+## openHABian Enhancements
+
+openHABian was brought up-to-date with latest Raspberry Pi OS including many security fixes.
+It still defaults to Java 21 for openHAB, but our addition of [Java 25 support](#a-new-technical-foundation), openHABian also adds an option to install Java 25.
+
 # Enjoy and Get in Touch
 
 We are excited to see what you will do with the new features and improvements in openHAB 5.3 — your feedback is always welcome!
