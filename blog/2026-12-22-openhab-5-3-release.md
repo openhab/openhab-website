@@ -149,6 +149,32 @@ TODO
 
 ## Main UI Enhancements
 
+### Navigation and Kiosk Mode
+
+<div class="img-beside-text-right">
+  <img style="width: calc(50% - 10px);" src="./2026-12-22-openhab-5-3-release/customizable-navbar-1.png"/>
+  <img style="width: calc(50% - 10px);" src="./2026-12-22-openhab-5-3-release/customizable-navbar-2.png"/>
+</div>
+
+_Jimmy Tanagra ([@jimtng](https://github.com/jimtng)), openHAB Maintainer_
+
+Main UI navigation has become more flexible and customizable in openHAB 5.3, with improvements for both everyday use and dedicated wall-mounted dashboards.
+
+The Settings and Developer Tools submenus in the sidebar can now be customized to show only the entries you use most frequently. 
+Selecting **Show All** expands the submenu to reveal all available entries, with an **Edit Submenu** option at the bottom that lets you choose which entries remain visible by default. 
+The sidebar menu title and footer have also been internationalized.
+
+On touch-enabled devices, users can now swipe to open the sidebar menu, providing a more natural way to navigate without relying on the menu button.
+
+For wall-mounted tablets, kiosks, and other dedicated displays, two new options provide greater control over the interface:
+
+- The `hideLeftPanel=true` URL parameter hides the left sidebar, allowing dashboards to make better use of the available screen space.
+- The new `hideNavbar` setting allows the navigation bar on the Home page to be hidden, creating a cleaner, more focused display.
+
+Together, these improvements make Main UI more convenient to navigate on mobile devices while offering greater flexibility for creating streamlined, distraction-free dashboards.
+
+<div style="clear:both;"></div>
+
 ### Dynamic Embedded SVG Support Extended to `oh-image` and `oh-image-card`
 
 <!-- https://github.com/openhab/openhab-webui/pull/4346 -->
