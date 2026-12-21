@@ -149,6 +149,15 @@ TODO
 
 ## Main UI Enhancements
 
+### Dynamic Embedded SVG Support Extended to `oh-image` and `oh-image-card`
+
+<!-- https://github.com/openhab/openhab-webui/pull/4346 -->
+
+_Jeff James ([@jsjames](https://github.com/jsjames)), openHAB Maintainer_
+
+Dynamic Embedded SVGs, where SVG elements dynamically update based on Item states, were previously limited to background SVGs in [`oh-canvas-layout` and `oh-plan pages`](/docs/ui/layout-pages-fixed.html#interactive-svg-backgrounds).
+Now, any `oh-image` or `oh-image-card` component can render a dynamic SVG, allowing individual SVG elements to bind their visual properties and interactive actions directly to openHAB Items and actions.
+
 ### Advanced List Filtering
 
 <!-- https://github.com/openhab/openhab-webui/pull/4446 -->
@@ -165,19 +174,6 @@ For example, you can filter the Items list with `type:contact` `AND` `is:editabl
 The filter dialog is now built directly into the search bar and persists throughout your session.
 
 <div style="clear:both;"></div>
-
-### Dynamic Embedded SVG Support Extended to `oh-image` and `oh-image-card`
-
-<!-- https://github.com/openhab/openhab-webui/pull/4346 -->
-
-_Jeff James ([@jsjames](https://github.com/jsjames)), openHAB Maintainer_
-
-Dynamic Embedded SVGs, where SVG elements dynamically update based on Item states, were previously limited to background SVGs in [`oh-canvas-layout` and `oh-plan pages`](/docs/ui/layout-pages-fixed.html#interactive-svg-backgrounds).
-Now, any `oh-image` or `oh-image-card` component can render a dynamic SVG, allowing individual SVG elements to bind their visual properties and interactive actions directly to openHAB Items and actions.
-
-### TODO: Main UI Feature
-
-TODO
 
 ## Add-on Enhancements
 
