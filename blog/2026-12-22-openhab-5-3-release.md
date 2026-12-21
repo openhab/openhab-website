@@ -248,6 +248,25 @@ Beyond device compatibility, the binding enables users to combine capabilities f
 Users can trigger Home Assistant scripts and actions directly from openHAB rules. 
 Conversely, [one community member successfully used](https://community.openhab.org/t/home-assistant-bridge-binding/170403/58) Home Assistant's CarPlay integration to trigger openHAB rules directly from their vehicle's infotainment screen.
 
+### Xiaomi Mi IO Binding
+
+_Marcel Verpaalen ([@marcelrv](https://github.com/marcelrv)), openHAB Contributor_
+
+openHAB 5.3 brings a big cleanup of the [Xiaomi Mi IO binding](/addons/bindings/miio/).
+Many device families were checked against the Mi Home app and their integration has been corrected and improved.
+
+What gets better:
+
+- **Supported devices:** more than 340 models added, including over 100 robot vacuums (Dreame, Roborock, Xiaomi/Mijia and others), 70 lights, and many air purifiers, air conditioners, airers and air fryers.
+  This means most devices supported in other home automation platforms and devices that are currently sold by Xiaomi are now supported.
+- **Color and brightness handling:** on several color lights, such as Yeelight, the color channel now also follows the brightness and on/off state of the light.
+  Colors are no longer dimmed twice, so a color at low brightness stays the right color.
+  Color temperature in Kelvin on many more lights, and scene selection for Yeelight color lights.
+- **Values with units:** temperature, humidity, power, time and so on, on about 400 more channels.
+  Modes and states you can choose by name instead of by number on many more devices.
+- **Vacuum Cleaners:** Roborock map download fixed, map selection, and corrected cleaning modes.
+- **Reliability:** the online status of your Thing no longer depends on the cloud when you use a direct connection, and commands with text or several values are sent correctly, e.g. to support sending recipes to your air fryer.
+
 # Enjoy and Get in Touch
 
 We are excited to see what you will do with the new features and improvements in openHAB 5.3 — your feedback is always welcome!
