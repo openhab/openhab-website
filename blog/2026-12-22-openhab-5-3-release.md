@@ -143,9 +143,37 @@ Widgets, rule templates and Blockly libraries are **not** affected.
 Before you upgrade, check the community topics of such add-ons for a version built for openHAB 5.3, and consider waiting if you depend on one that has not been updated yet.
 Add-on developers can find the required changes in our [migration guide](https://community.openhab.org/t/announcement-migration-to-jakarta-ee-10-jetty-12-jersey-3-x-karaf-4-5/171052).
 
-### TODO: Core Feature
+#### Sitemap Enhancements
 
-TODO
+_Mark Herwege ([@mherwege](https://github.com/mherwege)), openHAB Maintainer_
+
+Sitemaps are still a very good way to configure simple user interfaces, especially for mobile use.
+User interfaces configured through sitemaps are supported through the Basic UI web user interface and natively on Android, iOS, Sailfish OS, Wear OS, watchOS and Garmin.
+
+Sitemaps get regular enhancements and this release is no exception:
+
+- **Sitemap validation**:
+  Sitemap validation, both for sitemaps defined in DSL or YAML, or defined in the UI has been improved. 
+  More errors and warning are captured when defining or loading the sitemap.
+  This may result in sitemaps that loaded previously (but had issues when being used) are flagged early.
+- **Nested sitemaps**:
+  It is now possible to link to another sitemap from a sitemap using the `Sitemap` (with capital `S`) keyword.
+  When using the link to another sitemap, the linked sitemap will be shown.
+  This allows defining smaller sitemaps and reusing sitemaps without duplicating sitemap configuration.
+  The linked sitemap can be identified by its name, or through an Item that contains the target sitemap name, allowing flexibility on what sitemap to show.
+  All usual constructs for dynamic sitemaps (like visibility and dynamic icons) are also available.
+  This works on all sitemap UIs.
+- **Group sorting**:
+  The `Group` sitemap element shows all Items of a containing Group Item.
+  Options existed to sort by default on Item name or label.
+  An option has been added to sort using `widgetOrder` Item metadata, a numeric key that defines the order.
+  The metadata key and behavior are the same as widget sorting in MainUI.
+- **Security** has been reinforced.
+  Image or Video widgets with image or video URLs defined through items now require the potential Item url values to be whitelisted in the sitemaps configuration parameters.
+- **Command confirmation**:
+  Sometimes you want the UI to ask confirmation before doing something to avoid mistakes, e.g. "Are you sure I should open that garage door?".
+  New syntax (`confirmCmd`) has been added to allow configuring confirmation messages and is supported in DSL, YAML and the UI.
+  Only Sailfish OS and Garmin support this functionality right now, but you can expect the other mobile UIs and Basic UI to add support soon.
 
 ## Main UI Enhancements
 
