@@ -236,9 +236,10 @@ _Jeff James ([@jsjames](https://github.com/jsjames)), openHAB Maintainer_
 Dynamic Embedded SVGs, where SVG elements dynamically update based on Item states, were previously limited to background SVGs in [`oh-canvas-layout` and `oh-plan pages`](/docs/ui/layout-pages-fixed.html#interactive-svg-backgrounds).
 Now, any `oh-image` or `oh-image-card` component can render a dynamic SVG, allowing individual SVG elements to bind their visual properties and interactive actions directly to openHAB Items and actions.
 
-### Advanced List Filtering
+### Advanced List Filtering & Redesigned Log Viewer
 
 <!-- https://github.com/openhab/openhab-webui/pull/4446 -->
+<!-- https://github.com/openhab/openhab-webui/pull/4470 -->
 
 <div class="img-beside-text-right">
   <img style="width: calc(50% - 10px);" src="./2026-12-22-openhab-5-3-release/advanced-list-filtering.png"/>
@@ -250,6 +251,8 @@ _Jeff James ([@jsjames](https://github.com/jsjames)), openHAB Maintainer_
 List filtering now supports tokenized `key:value` fields and boolean conditions (AND, OR).
 For example, you can filter the Items list with `type:contact` `AND` `is:editable`, or the Things list with `binding:astro` `AND` `status:offline`.
 The filter dialog is now built directly into the search bar and persists throughout your session.
+
+The log viewer supports the same filtering capabilities as lists, and has been redesigned to provide a cleaner, more modern look and support dark mode.
 
 <div style="clear:both;"></div>
 
