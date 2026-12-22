@@ -378,6 +378,28 @@ Power meter support has been refactored with clearer channel names, correct unit
 The binding is also significantly more stable, especially around Websocket connections, BLU and battery-powered devices, and has been adapted to firmware 2.x. 
 Some security issues have been solved.
 
+### OpenTelemetry Service
+
+_Florian Hotze ([@florian-h05](https://github.com/florian-h05)), openHAB Maintainer_
+
+Have you ever wondered what your openHAB system was doing right before something went wrong, or how its memory usage changed when installing new add-ons and modifying rules?
+
+The new [OpenTelemetry Service](/addons/integrations/opentelemetry/) connects openHAB to [OpenTelemetry](https://opentelemetry.io/), the industry-standard observability framework.
+It exports your system's telemetry to any compatible collector or backend, such as the Grafana LGTM stack or Dynatrace, so you can search, visualize and alert on it outside of openHAB:
+
+- **Logs:**
+  All openHAB log entries, including exception details and stack traces.
+- **Metrics:**
+  openHAB core metrics, such as Thing states, rule executions and Item events, as well as JVM and thread pool metrics.
+  Those were already available through the [Metrics Service](/addons/integrations/metrics/), however, the new OpenTelemetry Service exports them using the well-known OpenTelemetry protocol.
+- **Traces:**
+  One span per event on the event bus, giving you a complete activity timeline of your smart home.
+
+Each of these can be enabled separately, and you can either send the data directly to your backend or route it through an OpenTelemetry Collector.
+Setup is done in Main UI under the add-on settings, no OpenTelemtry Java agent required.
+
+Many thanks to Florian Lettner ([@Ltty](https://github.com/Ltty)) for contributing the metrics and traces support!
+
 ## openHABian Enhancements
 
 openHABian was brought up-to-date with latest Raspberry Pi OS including many security fixes.
