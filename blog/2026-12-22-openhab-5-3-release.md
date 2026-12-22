@@ -307,8 +307,7 @@ The credit for this work goes to our Android maintainers [@mueller-ma](https://g
 Thank you all!
 
 ::: tip Help Us Test
-You can download the beta from [GitHub](https://github.com/openhab/openhab-android/releases) or [F-Droid](https://f-droid.org/packages/org.openhab.habdroid.beta) and install it alongside the stable app.
-The F-Droid version does not support push notifications or the Wear OS app, and Android Auto only shows apps that were installed from Google Play.
+You can download the beta from [GitHub](https://github.com/openhab/openhab-android/releases) and install it alongside the stable app.
 Please report any problems you find [on GitHub](https://github.com/openhab/openhab-android/issues).
 :::
 
