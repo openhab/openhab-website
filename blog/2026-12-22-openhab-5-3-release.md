@@ -8,13 +8,16 @@ previewimage: /uploads/2026-12-22-openhab-5-3-release/header.webp
 tags:
   - news
 excerpt: >-
-  TODO: Excerpt — one or two sentences teasing the main highlights of openHAB 5.3.
+  openHAB 5.3 is here! It takes voice control a big step forward, introduces a new technical foundation, and ships 41 new add-ons.
 ---
 
-TODO: Intro — repeat the excerpt.
+openHAB 5.3 is here!
+It takes voice control a big step forward, introduces a new technical foundation, and ships 41 new add-ons.
 
 But that's not all!
-Following the release of [openHAB 5.2](/blog/2026-07-05-openhab-5-2-release.html) this summer, TODO: what this release focuses on.
+Following the release of [openHAB 5.2](/blog/2026-07-05-openhab-5-2-release.html) this summer, which introduced our first AI features with LLM-based language interpretation and the [MCP add-on](/addons/integrations/mcp/), openHAB 5.3 brings a lot of new features and enhancements.
+We have taken voice control a big step forward with enhanced dialog support in Main UI, follow-up listening, and the integration of ESPHome Voice hardware.
+Main UI now integrates more closely in our mobile apps, allowing for a much more native experience, and 41 new add-ons integrate a variety of new devices and services.
 
 Under the hood, openHAB 5.3 takes a big step: we have moved the runtime to a **new technical foundation** based on Apache Karaf 4.5, Jetty 12 and Jakarta EE 10.
 For users, this change is mostly invisible, but **add-ons installed from the Marketplace or manually may need an update** - please read [A New Technical Foundation](#a-new-technical-foundation) before you upgrade.
