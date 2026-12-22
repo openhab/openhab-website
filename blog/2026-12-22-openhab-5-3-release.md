@@ -69,9 +69,6 @@ Countless [other repositories](https://github.com/openhab) - from documentation 
 
 A massive thank you to everyone driving openHAB forward!
 
-We also want to take a moment to shine a spotlight on our top code contributors for this release,
-recognized for landing the most commits or making incredibly large contributions in their respective repositories:
-
 <!--
   Top contributors by commit count (top_contributors_by_commits from the contribution_stats run above, bots excluded):
     openhab-core:   holgerfriedrich 71, florian-h05 38, digitaldan 25, kaikreuzer 21
@@ -79,19 +76,36 @@ recognized for landing the most commits or making incredibly large contributions
     openhab-webui:  florian-h05 45, jsjames 39, jimtng 37, holgerfriedrich 18
 -->
 
-- Holger Friedrich ([@holgerfriedrich](https://github.com/holgerfriedrich)) for openHAB Core & Add-ons
-- Dan Cunningham ([@digitaldan](https://github.com/digitaldan)) for openHAB Core
-- Leo Siepel ([@lsiepel](https://github.com/lsiepel)) for openHAB Add-ons
-- Marcel Verpaalen ([@marcelrv](https://github.com/marcelrv)) for openHAB Add-ons
-- Jeff James ([@jsjames](https://github.com/jsjames)) for the openHAB Main UI
-- Jimmy Tanagra ([@jimtng](https://github.com/jimtng)) for the openHAB Main UI
-- Florian Hotze ([@florian-h05](https://github.com/florian-h05)) for the openHAB Main UI & openHAB Core
-
-Beyond coding, many of these individuals pull double duty as maintainers: evaluating pull requests, shaping architectural decisions, and mentoring newcomers.
+A special shout-out goes to our top code contributors for this release: 
+Holger Friedrich ([@holgerfriedrich](https://github.com/holgerfriedrich)), Dan Cunningham ([@digitaldan](https://github.com/digitaldan)), 
+Leo Siepel ([@lsiepel](https://github.com/lsiepel)), Marcel Verpaalen ([@marcelrv](https://github.com/marcelrv)), 
+Markus Michels ([@markus7017](https://github.com/markus7017)), Jeff James ([@jsjames](https://github.com/jsjames)), 
+Jimmy Tanagra ([@jimtng](https://github.com/jimtng)) and Florian Hotze ([@florian-h05](https://github.com/florian-h05)).
+Many of them also serve as maintainers, reviewing pull requests and mentoring newcomers.
 <!-- Members of the openhab/maintainers GitHub team (incl. all child teams), as of 2026-12-19: gh api orgs/openhab/teams/maintainers/members --paginate -->
 As of this release, our team includes **43 active maintainers** across the project.
 
-Whether you are squashing bugs, polishing the UI, refining documentation, or architecting entirely new integrations - every single contribution counts.
+## Welcome, New Contributors!
+
+Every long-term contributor once made their first contribution.
+73 people had their first pull request to the openHAB organization merged during this release cycle - welcome!
+
+<!--
+  Collected on 2026-12-22 via the GitHub GraphQL search API: all merged PRs in the openhab organisation up to the 5.3.0.RC1 tag (36,387 PRs), bots excluded.
+  First-time contributors: first merged PR between the 5.2.0 and 5.3.0.RC1 tags (same window as above): 73.
+  Spotlight: at least 10 merged PRs in that window, more than in the previous cycle, and first merged PR after the 5.0.0 tag.
+-->
+
+Some of our newer contributors have already gained real momentum:
+
+- Stamate Viorel [@stamateviorel](https://github.com/stamateviorel) for the new [OCPP](/addons/bindings/ocpp/) and [EEBus](/addons/integrations/eebus/) add-ons, plus fixes for [KNX](/addons/bindings/knx/), [UniFi](/addons/bindings/unifi/) and the Android app.
+- Christopher Smith ([@smitopher](https://github.com/smitopher)) for the new [TailWind](/addons/bindings/tailwind/) add-on, and work on [Lutron](/addons/bindings/lutron/) and [Fine Offset Weather Station](/addons/bindings/fineoffsetweatherstation/) bindings.
+- Lee Ballard ([@ballle98](https://github.com/ballle98)) for improvements to the [DD-WRT](/addons/bindings/ddwrt/) add-on and others.
+
+We are glad to have you, and hope to see much more of you!
+
+Have you not contributed yet?
+Whether you are squashing bugs, polishing the UI, refining documentation, or architecting entirely new integrations - every single contribution counts, and your first one could be the start of a longer journey with openHAB.
 
 # Highlights
 
@@ -329,7 +343,7 @@ Please note:
 
 ### Xiaomi Mi IO Binding
 
-_Marcel Verpaalen ([@marcelrv](https://github.com/marcelrv)), openHAB Contributor_
+_Marcel Verpaalen ([@marcelrv](https://github.com/marcelrv)), Markus Michels ([@markus7017](https://github.com/markus7017)), openHAB Contributor_
 
 openHAB 5.3 brings a big cleanup of the [Xiaomi Mi IO binding](/addons/bindings/miio/).
 Many device families were checked against the Mi Home app and their integration has been corrected and improved.
