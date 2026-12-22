@@ -313,6 +313,52 @@ You can download the beta from [GitHub](https://github.com/openhab/openhab-andro
 Please report any problems you find [on GitHub](https://github.com/openhab/openhab-android/issues).
 :::
 
+## Security
+
+_Kai Kreuzer ([@kaikreuzer](https://github.com/kaikreuzer)), openHAB Maintainer_
+
+Security has been a major focus of this release, and it is the best reason to upgrade soon:
+openHAB 5.3 resolves 27 security advisories, five of them rated critical.
+Most of these issues can only be exploited by someone who can already reach your openHAB instance over the network, but with the default settings many of them do not require a login.
+
+The critical ones are:
+
+- **Language server:** anyone on the local network could empty files and read configuration through the service used by the VS Code extension. It is now hardened and turned off by default.
+- **User accounts:** under certain conditions, openHAB could offer the creation of a new administrator account although users already existed.
+- **Audio streams:** rules that pass on stream URLs from Items or play remote playlists could be abused to read local files.
+- **Shelly Manager:** it could be used to send requests to other hosts. It now also requires an administrator login.
+- **IP Camera binding:** anyone who could reach openHAB could send it manipulated camera events to read local files or send requests to other hosts. It now only accepts events from the camera itself or from addresses in its `ipWhitelist`.
+
+Further fixes keep passwords and other admin-only data away from regular users, prevent scripts hidden in icons, images or device names from being executed, and stop single requests from bringing down the whole system.
+You can find all details in the security advisories for [openHAB Core](https://github.com/openhab/openhab-core/security/advisories), the [add-ons](https://github.com/openhab/openhab-addons/security/advisories) and the [UIs](https://github.com/openhab/openhab-webui/security/advisories).
+
+We have also upgraded our UPnP library to [jUPnP 4.0](https://github.com/jupnp/jupnp/releases/tag/4.0.0), which fixes a number of vulnerabilities of its own, and updated many other dependencies.
+
+### Consistent Access Control
+
+If you disable the "Implicit User Role" in the API Security settings, openHAB requires a login for its REST API.
+Some other parts of openHAB did not respect this setting, which has now changed:
+charts, the sitemap proxy, and the media endpoints of the IP Camera, UniFi Protect, Ring, Rachio and Dahua Door bindings all follow it.
+
+The same applies to **Basic UI**: with the implicit user role disabled, it now denies access to clients that neither provide credentials nor belong to a trusted network.
+Basic UI does not have a login page yet, but support for authentication is already planned for the next version.
+
+### What to Check After the Upgrade
+
+- **VS Code extension:** enable the language server under _Settings → Language Server (LSP)_ if you use it, and only do so in a trusted network.
+- **Implicit user role disabled:** Basic UI and HABPanel no longer show charts and proxied camera images to clients without credentials.
+- **Transformations in Item labels:** sitemaps ignore them for Items that are not defined in `.items` files. Move them to the state description or the label of the sitemap widget.
+- **`playStream` with local files:** this is no longer possible. Put the files in the sounds folder and use `playSound` instead.
+
+### Please Upgrade
+
+These fixes are only available in openHAB 5.3.
+openHAB 4.x is no longer maintained, so if you are still using it, we strongly recommend that you upgrade now.
+And as always: [never expose your openHAB instance directly to the Internet](/docs/installation/security.html).
+
+A big thank you to everyone who reported issues responsibly: [@thaidn](https://github.com/thaidn) (Calif.io), [@mappygrid](https://github.com/mappygrid), [@cooliscool](https://github.com/cooliscool), [@kta1kri](https://github.com/kta1kri), and researchers from FH Aachen and Stanford University.
+Many of the other issues were discovered by Anthropic's OSS Scanner.
+
 ## Core Runtime Enhancements
 
 ### A New Technical Foundation
