@@ -15,11 +15,11 @@ openHAB 5.3 is here!
 It takes voice control a big step forward, introduces a new technical foundation, and ships 41 new add-ons.
 
 But that's not all!
-Following the release of [openHAB 5.2](/blog/2026-07-05-openhab-5-2-release.html) this summer, which introduced our first AI features with LLM-based language interpretation and the [MCP add-on](/addons/integrations/mcp/), openHAB 5.3 brings a lot of new features and enhancements.
-We have taken voice control a big step forward with enhanced dialog support in Main UI, follow-up listening, and the integration of ESPHome Voice hardware.
-Main UI now integrates more closely in our mobile apps, allowing for a much more native experience, and 41 new add-ons integrate a variety of new devices and services.
+Following the release of [openHAB 5.2](/blog/2026-07-05-openhab-5-2-release.html) this summer, which introduced our first AI features with [LLM-based human language interpretation](/blog/2026-07-05-openhab-5-2-release.html#chat-with-openhab) and the [MCP add-on](/addons/integrations/mcp/), openHAB 5.3 brings a lot of new features and enhancements.
+We have taken voice control a big step forward with [hands-free voice assistance](#hands-free-voice-assistant) in Main UI, follow-up listening, and the integration of [ESPHome Voice](#voice-satellites-with-esphome) hardware, and you can now [bring your own LLM](#bring-your-own-llm).
+Main UI now integrates more closely in our mobile apps, allowing for a much more native experience, and [41 new add-ons](#add-on-enhancements) integrate a variety of new devices and services.
 
-Under the hood, openHAB 5.3 takes a big step: we have moved the runtime to a **new technical foundation** based on Apache Karaf 4.5, Jetty 12 and Jakarta EE 10.
+Under the hood, openHAB 5.3 takes a big step: we have moved the runtime to a [**new technical foundation**](#a-new-technical-foundation) based on Apache Karaf 4.5, Jetty 12 and Jakarta EE 10.
 For users, this change is mostly invisible, but **add-ons installed from the Marketplace or manually may need an update** - please read [A New Technical Foundation](#a-new-technical-foundation) before you upgrade.
 Please review our [**official release notes**](https://github.com/openhab/openhab-distro/releases/tag/5.3.0) to learn about all breaking changes, new add-ons, enhancements, and fixes.
 
@@ -156,20 +156,68 @@ For microphones that stream to openHAB directly, the new [microWakeWord Keyword 
   The microphone button and a light bar along the bottom of Main UI show whether openHAB is listening, thinking or speaking.
   Voice devices are now also told when openHAB is done with a request, so they no longer have to wait for a timeout if there is no spoken answer.
 
+<div style="clear:both;"></div>
+
+## Voice Satellites with ESPHome
+
+<!--
+  https://github.com/seime/openhab-esphome/pull/119, https://github.com/seime/openhab-esphome/pull/126,
+  https://github.com/seime/openhab-esphome/pull/138, https://github.com/openhab/openhab-core/pull/5878
+-->
+
+_Dan Cunningham ([@digitaldan](https://github.com/digitaldan)) and Florian Hotze ([@florian-h05](https://github.com/florian-h05)), openHAB Maintainers_
+
+Voice assistant hardware running [ESPHome](https://esphome.io/), such as the [Satellite1](https://futureproofhomes.net/products/satellite1-smart-speaker) or [Seeed Studio reSpeaker Lite Dev-Board](https://www.seeedstudio.com/ReSpeaker-Lite-p-5928.html), can now talk to openHAB.
+This is provided by the [ESPHome binding](https://community.openhab.org/t/146849) from the Community Marketplace, which is ready for openHAB 5.3.
+
+The ESPHome binding supports these features for ESPHome Voice devices:
+
+- **On-device wake word detection:**<br/>
+  The ESPHome satellite detects the wake word itself and only then starts a voice dialog with openHAB.
+- **Follow-up listening:**<br/>
+  With follow-up listening enabled, you can keep talking after the satellite answered without repeating the wake word.
+- **Audio transcoding:**<br/>
+  openHAB now converts audio automatically if a speaker does not support the audio format of the source, for example transcoding PCM from text-to-speech to FLAC.
+
+A big thank you to Arne Seime ([@seime](https://github.com/seime)), who maintains the binding, and Cody Cutrer ([@ccutrer](https://github.com/ccutrer)) for the groundwork on audio support!
+
+## Bring Your Own LLM
+
+<!--
+  https://github.com/openhab/openhab-addons/pull/21132, https://github.com/openhab/openhab-addons/pull/21468,
+  https://github.com/openhab/openhab-addons/pull/21716, https://github.com/openhab/openhab-core/pull/5872,
+  https://github.com/openhab/openhab-core/pull/5979
+-->
+
+_Florian Hotze ([@florian-h05](https://github.com/florian-h05)), openHAB Maintainer_
+
+openHAB 5.2 introduced LLM-based human language interpretation with Google Gemini, and we promised to extend it.
+With openHAB 5.3, the [ChatGPT binding](/addons/bindings/chatgpt/) supports it too.
+Despite its name, it works with **any** LLM offered through an OpenAI-compatible API: OpenAI, Anthropic, Mistral, OpenRouter and many more, or a model running locally with [Ollama](https://ollama.com).
+
+Each account Thing provides its own interpreter, so you can set up several models side by side and switch between them.
+The binding also has new Thing actions to send prompts from your rules or from the Thing configuration page directly.
+
+### Ask About the Past and Future
+
+With the new **Query Persistence** tool, the LLM can read your persisted data.
+Ask "What was the lowest temperature outside last night?" and get an answer based on your own history, or ask about forecasts you have stored.
+
 ### Faster Answers in Large Homes
 
 If you use an LLM to interpret your commands, openHAB describes your Items to it with each request.
 With thousands of Items, this gets slow and expensive.
 Set **Prompt Items** to **Semantic Model Only** in the voice settings to list only the locations, equipment and points of your semantic model.
-The LLM can still search for all other Items it has access to when it needs them.
+With the **Find Items** tool enabled, the LLM can still search for all other Items it has access to when it needs them.
+We have also shortened the tool descriptions sent to the LLM, which saves tokens with every request.
 
-<div style="clear:both;"></div>
+## Voice in openHAB 5.3: Just the Beginning
 
-<!-- TODO @florian-h05: audio transcoding (openhab-core#5878), "Query Persistence" tool (openhab-core#5872), dialog architecture rework (openhab-core#5952) -->
+<!-- https://github.com/openhab/openhab-core/pull/5952 -->
 
-### Just the Beginning
-
+We have also restructured voice dialog processing in openHAB Core to make it more robust, easier to maintain, and extend.
 All of this lays the foundation for even bigger voice features coming in the next release, so stay tuned!
+We won't tell you about it yet ... wait for [FOSDEM 2027](https://fosdem.org/2027/), where we will give a [talk](https://fosdem.org/2027/schedule/event/fosdem-2027-12112-talk-to-your-home-not-to-big-tech-natural-language-and-voice-control-in-openhab/) about it. 
 
 ## A Big Update for the iOS App
 
@@ -192,7 +240,7 @@ A new menu brings your homes, Main UI pages, sitemaps and tiles together in one 
 You can collapse, hide and reorder its sections.
 If you have more than one home, the new home switcher lets you give each one its own photo, or an icon and color.
 
-<img src="./2026-12-22-openhab-5-3-release/ios-app-menu.webp" alt="The new menu of the iOS app on an unfolded iPhone Duo, open on top of a Main UI page, with sections for homes, Main UI, administration, sitemaps and tiles" />
+<img src="./2026-12-22-openhab-5-3-release/ios-app-menu.webp" class="img-beside-text-right" alt="The new menu of the iOS app on an unfolded iPhone Duo, open on top of a Main UI page, with sections for homes, Main UI, administration, sitemaps and tiles" />
 
 ### Main UI Feels at Home in the App
 
@@ -435,6 +483,7 @@ Beyond new additions, several existing add-ons received massive improvements:
     Z-Wave JS (4 PRs): https://github.com/openhab/openhab-addons/pulls?q=is%3Apr+is%3Amerged+milestone%3A5.3+label%3Aenhancement+in%3Atitle+%22%5Bzwavejs%5D%22
 -->
 
+- [ChatGPT Binding](#bring-your-own-llm): LLM-based human language interpretation with any OpenAI-compatible service, and Thing actions.
 - [Home Assistant Binding](/addons/bindings/homeassistant/) (for MQTT devices): New Image, Notify and Date/Time components, tilt support for covers and fixed units.
 - [Lutron Binding](/addons/bindings/lutron/): HomeWorks keypad support, support for legacy HomeWorks processors and physical keypad buttons as trigger channels.
 - [Matter Binding](/addons/bindings/matter/): Upgrade to Matter 1.6.1, water valve support, Thermostat Running State channels and door lock sound volume control.
