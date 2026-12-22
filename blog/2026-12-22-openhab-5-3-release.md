@@ -289,6 +289,21 @@ What gets better:
 - **Vacuum Cleaners:** Roborock map download fixed, map selection, and corrected cleaning modes.
 - **Reliability:** the online status of your Thing no longer depends on the cloud when you use a direct connection, and commands with text or several values are sent correctly, e.g. to support sending recipes to your air fryer.
 
+### Shelly Binding
+
+_Markus Michels ([@markus7017](https://github.com/markus7017)), openHAB Contributor_
+
+The [Shelly binding](/addons/bindings/shelly/) has received plenty of improvements:
+
+Device support has grown considerably, with many new Gen3, Gen4 and BLU models, including dimmers, flood, presence sensors and the WS90 weather station. 
+The Wall Display gains media player control and thermostat support.
+
+Bulbs and RGBW devices now use the openHAB light model and behave consistently with lights from other bindings. 
+Power meter support has been refactored with clearer channel names, correct units and resettable totals.
+
+The binding is also significantly more stable, especially around Websocket connections, BLU and battery-powered devices, and has been adapted to firmware 2.x. 
+Some security issues have been solved.
+
 ## openHABian Enhancements
 
 openHABian was brought up-to-date with latest Raspberry Pi OS including many security fixes.
