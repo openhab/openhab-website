@@ -270,6 +270,25 @@ Beyond device compatibility, the binding enables users to combine capabilities f
 Users can trigger Home Assistant scripts and actions directly from openHAB rules. 
 Conversely, [one community member successfully used](https://community.openhab.org/t/home-assistant-bridge-binding/170403/58) Home Assistant's CarPlay integration to trigger openHAB rules directly from their vehicle's infotainment screen.
 
+### Samsung SmartThings Binding
+
+_Kai Kreuzer ([@kaikreuzer](https://github.com/kaikreuzer)), openHAB Maintainer_
+
+Samsung has [ended free access to its SmartThings cloud API](https://blog.smartthings.com/smartthings-updates/smartthings-api-additional-details-for-developers-and-business-partners/) for third-party integrations.
+Since December 15, for example, [Home Assistant users need their own paid SmartThings API plan](https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942) to keep using its SmartThings integration.
+
+We did not want openHAB users to have to pay a monthly fee to control appliances they already own.
+So instead of building on the cloud API, we have rewritten the [Samsung SmartThings binding](/addons/bindings/smartthings/) from scratch:
+it now talks **directly to your Samsung home appliances over the local network**, without a SmartThings Hub, cloud access or subscription.
+
+The binding deliberately focuses on home appliances, as openHAB already covers most other SmartThings devices locally through other bindings:
+[Zigbee](/addons/bindings/zigbee/), [Z-Wave](/addons/bindings/zwave/) and [Matter](/addons/bindings/matter/) devices can be connected directly to openHAB, and Samsung TVs have their [own binding](/addons/bindings/samsungtv/).
+
+Please note:
+
+- **Not every appliance is compatible.** It depends on the model and firmware, and older appliances in particular may not offer the required local interface.
+- **The new binding is not backward compatible.** If you used the previous version, you have to delete its Things, create new ones and link your Items again.
+
 ### Xiaomi Mi IO Binding
 
 _Marcel Verpaalen ([@marcelrv](https://github.com/marcelrv)), openHAB Contributor_
