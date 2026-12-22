@@ -568,7 +568,7 @@ Beyond new additions, several existing add-ons received massive improvements:
 - [ChatGPT Binding](#bring-your-own-llm): LLM-based human language interpretation with any OpenAI-compatible service, and Thing actions.
 - [Home Assistant Binding](/addons/bindings/homeassistant/) (for MQTT devices): New Image, Notify and Date/Time components, tilt support for covers and fixed units.
 - [Lutron Binding](/addons/bindings/lutron/): HomeWorks keypad support, support for legacy HomeWorks processors and physical keypad buttons as trigger channels.
-- [Matter Binding](/addons/bindings/matter/): Upgrade to Matter 1.6.1, water valve support, Thermostat Running State channels and door lock sound volume control.
+- [Matter Binding](#matter-binding): Upgrade to Matter 1.6.1, water valve support, Thermostat Running State channels and door lock sound volume control.
 - [YAML Composer](/addons/integrations/yamlcomposer/): `!for` loops, scoped local variables, recursive deep merge, dynamic Things and Items, and automatic regeneration when environment variables change.
 - [Z-Wave JS Binding](/addons/bindings/zwavejs/): Node statistics channels, support for stateless value notifications and improved metadata handling.
 
@@ -612,6 +612,35 @@ This allows users to integrate devices and services that may not have native ope
 Beyond device compatibility, the binding enables users to combine capabilities from both platforms in creative ways. 
 Users can trigger Home Assistant scripts and actions directly from openHAB rules. 
 Conversely, [one community member successfully used](https://community.openhab.org/t/home-assistant-bridge-binding/170403/58) Home Assistant's CarPlay integration to trigger openHAB rules directly from their vehicle's infotainment screen.
+
+### Matter Binding
+
+_Dan Cunningham ([@digitaldan](https://github.com/digitaldan)), openHAB Maintainer_
+
+<!--
+  Matter 1.6.1 and matter.js 0.18: https://github.com/openhab/openhab-addons/pull/22014, https://github.com/openhab/openhab-addons/pull/22817
+  Light transitions: https://github.com/openhab/openhab-addons/pull/22132
+  Water valves: https://github.com/openhab/openhab-addons/pull/21171
+  Power and energy readings: https://github.com/openhab/openhab-addons/pull/22284
+-->
+
+The [Matter binding](/addons/bindings/matter/) has been reworked in many places for this release.
+It now supports Matter 1.6.1, and everyday use is faster and more reliable, both for the devices you control and for the Items you share with other platforms.
+
+**Controlling Matter devices:**
+
+- **Faster startup:** devices come online within seconds after a restart instead of minutes.
+- **Battery-powered devices:** devices that sleep to save power no longer go offline while they do, and you can see when they last checked in.
+- **Clearer status:** Things tell you what they are waiting for, and show the progress of firmware updates.
+- **Smoother lights:** you can set how long a light takes to fade, and brightness changes no longer reset the fade time to zero.
+- **More devices and channels:** water valves are now supported, thermostats show whether they are heating or cooling, and you can set the sound volume of door locks.
+- **Better readings:** power and energy values keep their decimals.
+
+**Sharing your Items with Amazon Alexa, Apple Home and Google Home:**
+
+- **No more starting over:** you can change your Items without restarting the bridge, and Alexa and Google no longer add every device again after openHAB restarts.
+- **Accurate status:** a device shows as not responding when the Things behind it are offline.
+- **More robust:** a single misconfigured Item no longer stops the whole bridge.
 
 ### Samsung SmartThings Binding
 
