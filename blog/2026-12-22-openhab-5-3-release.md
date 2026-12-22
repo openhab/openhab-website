@@ -143,6 +143,16 @@ Widgets, rule templates and Blockly libraries are **not** affected.
 Before you upgrade, check the community topics of such add-ons for a version built for openHAB 5.3, and consider waiting if you depend on one that has not been updated yet.
 Add-on developers can find the required changes in our [migration guide](https://community.openhab.org/t/announcement-migration-to-jakarta-ee-10-jetty-12-jersey-3-x-karaf-4-5/171052).
 
+### New Rule Start Level Condition
+
+<!-- https://github.com/openhab/openhab-core/pull/5725 -->
+
+Rules executed during startup of openHAB may start too soon for Thing actions and other services to be available.
+This led to execution errors and cluttered logs, requiring cumbersome workarounds to delay rule execution until openHAB is fully started.
+
+openHAB 5.3 adds a new start level condition to rules that allows to delay rule execution until a specific start level is reached, 
+so that rules are executed only after all required services are available.
+
 ## Sitemap Enhancements
 
 _Mark Herwege ([@mherwege](https://github.com/mherwege)), openHAB Maintainer_
