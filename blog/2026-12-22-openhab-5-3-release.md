@@ -143,7 +143,7 @@ Widgets, rule templates and Blockly libraries are **not** affected.
 Before you upgrade, check the community topics of such add-ons for a version built for openHAB 5.3, and consider waiting if you depend on one that has not been updated yet.
 Add-on developers can find the required changes in our [migration guide](https://community.openhab.org/t/announcement-migration-to-jakarta-ee-10-jetty-12-jersey-3-x-karaf-4-5/171052).
 
-#### Sitemap Enhancements
+## Sitemap Enhancements
 
 _Mark Herwege ([@mherwege](https://github.com/mherwege)), openHAB Maintainer_
 
