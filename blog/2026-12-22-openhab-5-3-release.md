@@ -170,7 +170,7 @@ _Dan Cunningham ([@digitaldan](https://github.com/digitaldan)) and Florian Hotze
 Voice assistant hardware running [ESPHome](https://esphome.io/), such as the [Satellite1](https://futureproofhomes.net/products/satellite1-smart-speaker) or [Seeed Studio reSpeaker Lite Dev-Board](https://www.seeedstudio.com/ReSpeaker-Lite-p-5928.html), can now talk to openHAB.
 This is provided by the [ESPHome binding](https://community.openhab.org/t/146849) from the Community Marketplace, which is ready for openHAB 5.3.
 
-The ESPHome binding supports these features for ESPHome Voice devices:
+The [ESPHome binding](https://community.openhab.org/t/146849) supports these features for ESPHome Voice devices:
 
 - **On-device wake word detection:**<br/>
   The ESPHome satellite detects the wake word itself and only then starts a voice dialog with openHAB.
@@ -220,6 +220,8 @@ All of this lays the foundation for even bigger voice features coming in the nex
 We won't tell you about it yet ... wait for [FOSDEM 2027](https://fosdem.org/2027/), where we will give a [talk](https://fosdem.org/2027/schedule/event/fosdem-2027-12112-talk-to-your-home-not-to-big-tech-natural-language-and-voice-control-in-openhab/) about it. 
 
 ## A Big Update for the iOS App
+
+_Dan Cunningham ([@digitaldan](https://github.com/digitaldan)), openHAB Maintainer_
 
 <!--
   App Store version 3.4.46, released 2026-12-21: https://apps.apple.com/app/openhab/id6505005945
