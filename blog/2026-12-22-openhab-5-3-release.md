@@ -19,7 +19,7 @@ Following the release of [openHAB 5.2](/blog/2026-07-05-openhab-5-2-release.html
 We have taken voice control a big step forward with [hands-free voice assistance](#hands-free-voice-assistant) in Main UI, follow-up listening, and the integration of [ESPHome Voice](#voice-satellites-with-esphome) hardware, and you can now [bring your own LLM](#bring-your-own-llm).
 Main UI now integrates more closely in our mobile apps, allowing for a much more native experience, and [41 new add-ons](#add-on-enhancements) integrate a variety of new devices and services.
 
-Under the hood, openHAB 5.3 takes a big step: we have moved the runtime to a [**new technical foundation**](#a-new-technical-foundation) based on Apache Karaf 4.5, Jetty 12 and Jakarta EE 10.
+As with any iceberg, though, the biggest part lies below the surface: we have moved the runtime to a [**new technical foundation**](#a-new-technical-foundation) based on Apache Karaf 4.5, Jetty 12 and Jakarta EE 10.
 For users, this change is mostly invisible, but **add-ons installed from the Marketplace or manually may need an update** - please read [A New Technical Foundation](#a-new-technical-foundation) before you upgrade.
 Please review our [**official release notes**](https://github.com/openhab/openhab-distro/releases/tag/5.3.0) to learn about all breaking changes, new add-ons, enhancements, and fixes.
 
