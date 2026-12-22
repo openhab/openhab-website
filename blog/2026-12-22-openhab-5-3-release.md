@@ -117,13 +117,117 @@ Please refer to the [**release notes**](https://github.com/openhab/openhab-distr
 
 In the following sections, our maintainers and contributors introduce a selection of new features you will not want to miss.
 
-## TODO: Major Highlight
+## Hands-Free Voice Assistant
 
-<!-- <img src="./2026-12-22-openhab-5-3-release/TODO.png" class="img-beside-text-right" alt="TODO" /> -->
+<!--
+  https://github.com/openhab/openhab-core/pull/5978, https://github.com/openhab/openhab-core/pull/6001,
+  https://github.com/openhab/openhab-core/pull/6000, https://github.com/openhab/openhab-core/pull/5979,
+  https://github.com/openhab/openhab-webui/pull/4674, https://github.com/openhab/openhab-addons/pull/22236
+-->
 
-_TODO Name ([@TODO](https://github.com/TODO)), openHAB Maintainer_
+<img src="./2026-12-22-openhab-5-3-release/voice-assistant.webp" class="img-beside-text-right" alt="Main UI listening for a voice command, with a glowing microphone button and a light bar along the bottom" />
 
-TODO
+_Dan Cunningham ([@digitaldan](https://github.com/digitaldan)) and Florian Hotze ([@florian-h05](https://github.com/florian-h05)), openHAB Maintainers_
+
+Talking to your home is now completely hands-free.
+Just say the wake word, ask your question or give a command, and keep the conversation going, all without touching a screen.
+
+### Wake Words in Your Browser
+
+Main UI can now listen for a wake word, which turns a wall-mounted tablet into a hands-free voice assistant.
+Choose between "Hey openHAB", "Hey Jarvis", "Hey Jeeves", "Hey Mycroft" and "Alexa", or bring your own [microWakeWord](https://github.com/OHF-Voice/micro-wake-word) model.
+
+The wake word is detected inside the browser, so no audio is sent to your openHAB server until you say it.
+To set it up, enable the voice dialog on the _Help & About_ page and pick a wake word there.
+You need Chrome 137, Firefox 131, Safari 18.4 or later, and have to access openHAB through HTTPS, as browsers only allow microphone access on secure connections.
+
+For microphones that stream to openHAB directly, the new [microWakeWord Keyword Spotter](/addons/voice/microwakewordks/) add-on detects the same wake words on your server, also completely offline.
+
+### A More Natural Conversation
+
+- **No more pausing:**<br/>
+  You can say "Hey openHAB, turn off the kitchen lights" in one go.
+  Previously, you had to wait a moment after the wake word, or the first words of your command were lost.
+- **Follow-up listening:**<br/>
+  openHAB can listen again after it has answered, so you can just add "and the living room too" without repeating the wake word.
+  If you say nothing, the dialog quietly ends.
+  This is off by default. Enable **Follow-Up Listening** in the voice settings, where you can also set how many follow-ups are allowed.
+- **See what is happening:**<br/>
+  The microphone button and a light bar along the bottom of Main UI show whether openHAB is listening, thinking or speaking.
+  Voice devices are now also told when openHAB is done with a request, so they no longer have to wait for a timeout if there is no spoken answer.
+
+### Faster Answers in Large Homes
+
+If you use an LLM to interpret your commands, openHAB describes your Items to it with each request.
+With thousands of Items, this gets slow and expensive.
+Set **Prompt Items** to **Semantic Model Only** in the voice settings to list only the locations, equipment and points of your semantic model.
+The LLM can still search for all other Items it has access to when it needs them.
+
+<div style="clear:both;"></div>
+
+<!-- TODO @florian-h05: audio transcoding (openhab-core#5878), "Query Persistence" tool (openhab-core#5872), dialog architecture rework (openhab-core#5952) -->
+
+### Just the Beginning
+
+All of this lays the foundation for even bigger voice features coming in the next release, so stay tuned!
+
+## A Big Update for the iOS App
+
+<!--
+  App Store version 3.4.46, released 2026-12-21: https://apps.apple.com/app/openhab/id6505005945
+  Changes since the 5.1 blog post (3.1.41): https://github.com/openhab/openhab-ios/blob/develop/CHANGELOG.md
+  Native host bridge: https://github.com/openhab/openhab-webui/pull/4584, https://github.com/openhab/openhab-ios/pull/1354
+-->
+
+The [openHAB app for iOS](https://apps.apple.com/app/openhab/id6505005945) has come a long way since we last [wrote about it](/blog/2025-12-22-openhab-5-1-release.html#ios-app-enhancements) a year ago.
+Version 3.4 is now available on the App Store for iOS 18 and later, and it is one of the biggest updates the app has ever received.
+
+All the credit for this goes to our iOS maintainers Tim Bert ([@timbms](https://github.com/timbms)) and Tassilo Karge ([@TAKeanice](https://github.com/TAKeanice)), who have put an incredible amount of work into the app over the past year.
+Thank you both!
+
+### New App Menu
+
+The side drawer is gone.
+A new menu brings your homes, Main UI pages, sitemaps and tiles together in one place, and it updates live when something changes on your server.
+You can collapse, hide and reorder its sections.
+If you have more than one home, the new home switcher lets you give each one its own photo, or an icon and color.
+
+<img src="./2026-12-22-openhab-5-3-release/ios-app-menu.webp" alt="The new menu of the iOS app on an unfolded iPhone Duo, open on top of a Main UI page, with sections for homes, Main UI, administration, sitemaps and tiles" />
+
+### Main UI Feels at Home in the App
+
+Main UI and the app now work as one.
+The app draws the navigation bar and the Main UI menu natively, so your pages, the settings and the administration area are available right from the app's own menu.
+It also remembers where you were: restart the app, or switch between your local and remote connection, and you are back on the same page with your history intact.
+
+This is made possible by a new bridge between Main UI and native apps, which is built into Main UI with openHAB 5.3.
+The app supports older openHAB versions as well, and the bridge is designed so that our Android app can use it in the future.
+
+### CarPlay
+
+Open the garage door or turn on the driveway lights from your car's screen:
+pick a sitemap for CarPlay in the app settings, and its switches and push buttons show up as large buttons that update live.
+CarPlay only has room for a few buttons, so we recommend creating a small sitemap just for your car.
+
+### iPhone Duo
+
+The app has first-class support for the iPhone Duo.
+Main UI, tiles and the menu adapt to its vertical system bar, and sitemaps use two columns on the large inner display.
+
+### Home Screen Widgets, Lock Screen Widgets and Shortcuts
+
+New widgets show the state of your Items or let you control switches directly, without opening the app.
+On the Home Screen, they hold one, two or up to four Items depending on their size, and there are matching widgets for the Lock Screen.
+
+The actions for the Shortcuts app have been rebuilt and run in the background.
+New additions include toggling a switch and changing the active home, and every action that works with an Item lets you choose which home it applies to.
+
+### And There Is More
+
+- **Sitemaps:** changes now arrive as live events instead of through polling, and iPads show sitemaps in a grid with two or three columns.
+- **Apple Watch:** the watch app follows changes on your server live as well.
+- **Full-screen mode:** hide the status and navigation bars on wall-mounted tablets, and hold three fingers on the screen to bring them back for a moment.
+- **Notifications:** tapping a notification takes you straight to the Main UI page it links to.
 
 ## Core Runtime Enhancements
 
@@ -237,6 +341,14 @@ _Jeff James ([@jsjames](https://github.com/jsjames)), openHAB Maintainer_
 Dynamic Embedded SVGs, where SVG elements dynamically update based on Item states, were previously limited to background SVGs in [`oh-canvas-layout` and `oh-plan pages`](/docs/ui/layout-pages-fixed.html#interactive-svg-backgrounds).
 Now, any `oh-image` or `oh-image-card` component can render a dynamic SVG, allowing individual SVG elements to bind their visual properties and interactive actions directly to openHAB Items and actions.
 
+<img src="./2026-12-22-openhab-5-3-release/interactive-floorplan.gif" alt="An interactive SVG floor plan in Main UI that changes with the state of its Items" />
+
+::: tip
+You don't have to draw a floor plan like this by hand.
+Connect an AI agent to openHAB through our [MCP server](/addons/integrations/mcp/), describe your home, and it can create an interactive floor plan directly in openHAB within minutes.
+Just enable the UI design and static assets options in the MCP server's settings first.
+:::
+
 ### Advanced List Filtering & Redesigned Log Viewer
 
 <!-- https://github.com/openhab/openhab-webui/pull/4446 -->
@@ -271,7 +383,7 @@ openHAB 5.3 ships with 41 new add-ons:
 
 - [3D Printer Binding](/addons/bindings/threedprinter/): Monitors and controls local 3D printers running PrusaLink, Klipper/Moonraker, or OctoPrint.
 - [Anker SOLIX Modbus Binding](/addons/bindings/modbus.ankersolix/): Integrates Anker SOLIX devices with officially exposed Modbus profiles as a Modbus sub-binding.
-- [Apple TV Binding](/addons/bindings/atv/): Controls Apple TV and AirPlay devices over AirPlay, Companion, MRP, and RAOP.
+- [Apple TV Binding](#apple-tv-binding): Controls Apple TV and AirPlay devices over AirPlay, Companion, MRP, and RAOP.
 - [ATAG ONE Binding](/addons/bindings/atagone/): Integrates the ATAG ONE smart thermostat via its local LAN API, without any cloud connection.
 - [BMW CarData Binding](/addons/bindings/bmwcardata/): Provides the telematic data of BMW and MINI vehicles through BMW CarData, the official BMW Group service.
 - [BYD Battery-Box Binding](/addons/bindings/bydbatterybox/): Reads status, cell voltages, cell temperatures, and event logs of BYD Battery-Box Premium HVS/HVM home batteries over the local network.
@@ -328,6 +440,36 @@ Beyond new additions, several existing add-ons received massive improvements:
 - [Matter Binding](/addons/bindings/matter/): Upgrade to Matter 1.6.1, water valve support, Thermostat Running State channels and door lock sound volume control.
 - [YAML Composer](/addons/integrations/yamlcomposer/): `!for` loops, scoped local variables, recursive deep merge, dynamic Things and Items, and automatic regeneration when environment variables change.
 - [Z-Wave JS Binding](/addons/bindings/zwavejs/): Node statistics channels, support for stateless value notifications and improved metadata handling.
+
+### Apple TV Binding
+
+<!-- https://github.com/openhab/openhab-addons/pull/22154 -->
+
+<img src="./2026-12-22-openhab-5-3-release/apple-tv-remote.webp" class="img-beside-text-right" alt="A Main UI page with an Apple TV remote next to the artwork, title and app of the movie that is playing" />
+
+_Dan Cunningham ([@digitaldan](https://github.com/digitaldan)), openHAB Maintainer_
+
+The new [Apple TV binding](/addons/bindings/atv/) brings Apple TVs, HomePods and other AirPlay speakers to openHAB.
+It talks to your devices directly over the local network, using the same protocols as Apple's own remote app, and finds them automatically.
+
+With an Apple TV, you can:
+
+- **Control it like with the remote:** turn it on and off, navigate, control playback and volume, and even enter text into search fields.
+- **See what is playing:** title, artist, series, season and episode, playback position, and artwork if the app provides it.
+- **Launch apps and switch users:** the installed apps and user accounts are offered as options, so there is no need to look up any IDs.
+
+This makes for some nice rules: dim the lights when a movie starts and bring them back up when you pause it, or start your favorite streaming app together with the TV.
+
+Apple TVs and AirPlay speakers are also available as **audio sinks**, so openHAB can use them for spoken announcements and sounds.
+HomePods and other speakers additionally offer volume, playback control and information about the current track.
+
+Pairing an Apple TV takes two steps, each with its own PIN shown on the TV.
+Enter each PIN in the Thing configuration and save it; the [documentation](/addons/bindings/atv/#pairing) guides you through the process.
+
+Under the hood, the binding uses a pure Java port of the excellent [pyatv](https://github.com/postlund/pyatv) project, so there is nothing else to install.
+A big thank you to its developers, and to everyone in our community who helped with testing!
+
+<div style="clear:both;"></div>
 
 ### Home Assistant Bridge Binding
 
