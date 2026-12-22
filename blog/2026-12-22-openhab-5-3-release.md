@@ -277,6 +277,41 @@ New additions include toggling a switch and changing the active home, and every 
 - **Full-screen mode:** hide the status and navigation bars on wall-mounted tablets, and hold three fingers on the screen to bring them back for a moment.
 - **Notifications:** tapping a notification takes you straight to the Main UI page it links to.
 
+## Coming to Android
+
+<!--
+  All of this is in the 3.22 betas (latest: 3.22.16-beta), the stable version is 3.21.1: https://github.com/openhab/openhab-android/releases
+  Wear OS: https://github.com/openhab/openhab-android/pull/4087
+  Android TV: https://github.com/openhab/openhab-android/pull/4062
+  Android Auto: https://github.com/openhab/openhab-android/pull/3993
+  Notifications: https://github.com/openhab/openhab-android/pull/4096, https://github.com/openhab/openhab-android/pull/4084
+  Other: https://github.com/openhab/openhab-android/pull/4095, https://github.com/openhab/openhab-android/pull/4067
+-->
+
+Our Android app is about to reach a lot more screens.
+The next version, 3.22, is currently in beta and brings openHAB to your watch, your TV and your car.
+
+<img src="./2026-12-22-openhab-5-3-release/android-tv-wear-os.webp" class="img-beside-text-right" alt="The living room page of a sitemap in the new Android TV interface, next to a Wear OS tile showing temperatures, weather and open windows" />
+
+- **Wear OS:** a new watch app shows your sitemap and takes voice commands.
+  It also adds a tile with entries from your sitemap, and complications that show Item states on your watch face.
+  The server settings are transferred from your phone.
+- **Android TV:** a new interface made for the big screen lets you use your sitemaps with the TV remote.
+- **Android Auto:** pick a sitemap for your car and control lights, rollershutters, media players and more from the car's display.
+- **Notifications:** the notification list has been redesigned, with entries grouped by date, filters for tags, action buttons and full-screen images you can zoom into.
+- **And more:** if you are using Main UI when the connection changes, the app no longer switches to a sitemap, and Android's device controls can be filtered by group.
+
+<div style="clear:both;"></div>
+
+The credit for this work goes to our Android maintainers [@mueller-ma](https://github.com/mueller-ma) and Danny Baumann ([@maniac103](https://github.com/maniac103)), and to Stamate Viorel ([@stamateviorel](https://github.com/stamateviorel)), who contributed the new notification list.
+Thank you all!
+
+::: tip Help Us Test
+You can download the beta from [GitHub](https://github.com/openhab/openhab-android/releases) or [F-Droid](https://f-droid.org/packages/org.openhab.habdroid.beta) and install it alongside the stable app.
+The F-Droid version does not support push notifications or the Wear OS app, and Android Auto only shows apps that were installed from Google Play.
+Please report any problems you find [on GitHub](https://github.com/openhab/openhab-android/issues).
+:::
+
 ## Core Runtime Enhancements
 
 ### A New Technical Foundation
