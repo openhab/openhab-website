@@ -105,7 +105,7 @@ Some of our newer contributors have already gained real momentum:
 We are glad to have you, and hope to see much more of you!
 
 Have you not contributed yet?
-Whether you are squashing bugs, polishing the UI, refining documentation, or architecting entirely new integrations - every single contribution counts, and your first one could be the start of a longer journey with openHAB.
+Whether you are squashing bugs, polishing the UI, refining documentation, helping with translations or architecting entirely new integrations - every single contribution counts, and your first one could be the start of a longer journey with openHAB.
 
 # Highlights
 
