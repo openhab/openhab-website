@@ -393,7 +393,7 @@ Add-on developers can find the required changes in our [migration guide](https:/
 Rules executed during startup of openHAB may start too soon for Thing actions and other services to be available.
 This led to execution errors and cluttered logs, requiring cumbersome workarounds to delay rule execution until openHAB is fully started.
 
-openHAB 5.3 adds a new start level condition to rules that allows to delay rule execution until a specific start level is reached, 
+openHAB 5.3 adds a new start level condition to rules that allows delaying rule execution until a specific start level is reached, 
 so that rules are executed only after all required services are available.
 
 ## Sitemap Enhancements
@@ -406,9 +406,9 @@ User interfaces configured through sitemaps are supported through the Basic UI w
 Sitemaps get regular enhancements and this release is no exception:
 
 - **Sitemap validation**:
-  Sitemap validation, both for sitemaps defined in DSL or YAML, or defined in the UI has been improved. 
-  More errors and warning are captured when defining or loading the sitemap.
-  This may result in sitemaps that loaded previously (but had issues when being used) are flagged early.
+  Validation has been improved for sitemaps defined in DSL, YAML or the UI.
+  More errors and warnings are captured when defining or loading a sitemap.
+  As a result, sitemaps that loaded previously (but had issues when being used) may now be flagged early.
 - **Nested sitemaps**:
   It is now possible to link to another sitemap from a sitemap using the `Sitemap` (with capital `S`) keyword.
   When using the link to another sitemap, the linked sitemap will be shown.
@@ -420,7 +420,7 @@ Sitemaps get regular enhancements and this release is no exception:
   The `Group` sitemap element shows all Items of a containing Group Item.
   Options existed to sort by default on Item name or label.
   An option has been added to sort using `widgetOrder` Item metadata, a numeric key that defines the order.
-  The metadata key and behavior are the same as widget sorting in MainUI.
+  The metadata key and behavior are the same as widget sorting in Main UI.
 - **Security** has been reinforced.
   Image or Video widgets with image or video URLs defined through items now require the potential Item url values to be whitelisted in the sitemaps configuration parameters.
 - **Command confirmation**:
@@ -462,7 +462,7 @@ Together, these improvements make Main UI more convenient to navigate on mobile 
 
 _Jeff James ([@jsjames](https://github.com/jsjames)), openHAB Maintainer_
 
-Dynamic Embedded SVGs, where SVG elements dynamically update based on Item states, were previously limited to background SVGs in [`oh-canvas-layout` and `oh-plan pages`](/docs/ui/layout-pages-fixed.html#interactive-svg-backgrounds).
+Dynamic Embedded SVGs, where SVG elements dynamically update based on Item states, were previously limited to background SVGs in [`oh-canvas-layout` and `oh-plan` pages](/docs/ui/layout-pages-fixed.html#interactive-svg-backgrounds).
 Now, any `oh-image` or `oh-image-card` component can render a dynamic SVG, allowing individual SVG elements to bind their visual properties and interactive actions directly to openHAB Items and actions.
 
 <img src="./2026-12-22-openhab-5-3-release/interactive-floorplan.gif" alt="An interactive SVG floor plan in Main UI that changes with the state of its Items" />
@@ -707,14 +707,14 @@ It exports your system's telemetry to any compatible collector or backend, such 
   One span per event on the event bus, giving you a complete activity timeline of your smart home.
 
 Each of these can be enabled separately, and you can either send the data directly to your backend or route it through an OpenTelemetry Collector.
-Setup is done in Main UI under the add-on settings, no OpenTelemtry Java agent required.
+Setup is done in Main UI under the add-on settings, no OpenTelemetry Java agent required.
 
 Many thanks to Florian Lettner ([@Ltty](https://github.com/Ltty)) for contributing the metrics and traces support!
 
 ## openHABian Enhancements
 
 openHABian was brought up-to-date with latest Raspberry Pi OS including many security fixes.
-It still defaults to Java 21 for openHAB, but our addition of [Java 25 support](#a-new-technical-foundation), openHABian also adds an option to install Java 25.
+It still defaults to Java 21 for openHAB, but with the addition of [Java 25 support](#a-new-technical-foundation), it now also offers an option to install Java 25.
 
 # Enjoy and Get in Touch
 
