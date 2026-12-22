@@ -124,8 +124,6 @@ TODO
 
 ## Core Runtime Enhancements
 
-TODO
-
 ### A New Technical Foundation
 
 _Holger Friedrich ([@holgerfriedrich](https://github.com/holgerfriedrich)), openHAB Maintainer_
@@ -360,7 +358,7 @@ Please note:
 
 ### Xiaomi Mi IO Binding
 
-_Marcel Verpaalen ([@marcelrv](https://github.com/marcelrv)), Markus Michels ([@markus7017](https://github.com/markus7017)), openHAB Contributor_
+_Marcel Verpaalen ([@marcelrv](https://github.com/marcelrv)), openHAB Contributor_
 
 openHAB 5.3 brings a big cleanup of the [Xiaomi Mi IO binding](/addons/bindings/miio/).
 Many device families were checked against the Mi Home app and their integration has been corrected and improved.
