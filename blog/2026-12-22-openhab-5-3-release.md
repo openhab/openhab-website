@@ -72,43 +72,37 @@ Countless [other repositories](https://github.com/openhab) - from documentation 
 
 A massive thank you to everyone driving openHAB forward!
 
-<!--
-  Top contributors by commit count (top_contributors_by_commits from the contribution_stats run above, bots excluded):
-    openhab-core:   holgerfriedrich 71, florian-h05 38, digitaldan 25, kaikreuzer 21
-    openhab-addons: lsiepel 110, marcelrv 83, holgerfriedrich 77, markus7017 51
-    openhab-webui:  florian-h05 45, jsjames 39, jimtng 37, holgerfriedrich 18
--->
-
-A special shout-out goes to our top code contributors for this release: 
-Holger Friedrich ([@holgerfriedrich](https://github.com/holgerfriedrich)), Dan Cunningham ([@digitaldan](https://github.com/digitaldan)), 
-Leo Siepel ([@lsiepel](https://github.com/lsiepel)), Marcel Verpaalen ([@marcelrv](https://github.com/marcelrv)), 
-Markus Michels ([@markus7017](https://github.com/markus7017)), Jeff James ([@jsjames](https://github.com/jsjames)), 
-Jimmy Tanagra ([@jimtng](https://github.com/jimtng)) and Florian Hotze ([@florian-h05](https://github.com/florian-h05)).
-Many of them also serve as maintainers, reviewing pull requests and mentoring newcomers.
-<!-- Members of the openhab/maintainers GitHub team (incl. all child teams), as of 2026-12-19: gh api orgs/openhab/teams/maintainers/members --paginate -->
-As of this release, our team includes **43 active maintainers** across the project.
-
 ## Welcome, New Contributors!
 
 Every long-term contributor once made their first contribution.
-73 people had their first pull request to the openHAB organization merged during this release cycle - welcome!
+Our community is growing: 73 people had their first pull request to the openHAB organization merged during this release cycle,
+nearly twice as many as during the 5.2 cycle - welcome!
 
 <!--
   Collected on 2026-12-22 via the GitHub GraphQL search API: all merged PRs in the openhab organisation up to the 5.3.0.RC1 tag (36,387 PRs), bots excluded.
   First-time contributors: first merged PR between the 5.2.0 and 5.3.0.RC1 tags (same window as above): 73.
+  Same method for earlier cycles (release tag to release tag): 4.3 -> 5.0: 29, 5.0 -> 5.1: 22, 5.1 -> 5.2: 38.
   Spotlight: at least 10 merged PRs in that window, more than in the previous cycle, and first merged PR after the 5.0.0 tag.
 -->
 
 Some of our newer contributors have already gained real momentum:
 
-- Stamate Viorel [@stamateviorel](https://github.com/stamateviorel) for the new [OCPP](/addons/bindings/ocpp/) and [EEBus](/addons/integrations/eebus/) add-ons, plus fixes for [KNX](/addons/bindings/knx/), [UniFi](/addons/bindings/unifi/) and the Android app.
+- Stamate Viorel ([@stamateviorel](https://github.com/stamateviorel)) for the new [OCPP](/addons/bindings/ocpp/) and [EEBus](/addons/integrations/eebus/) add-ons, plus fixes for [KNX](/addons/bindings/knx/), [UniFi](/addons/bindings/unifi/) and the Android app.
 - Christopher Smith ([@smitopher](https://github.com/smitopher)) for the new [TailWind](/addons/bindings/tailwind/) add-on, and work on [Lutron](/addons/bindings/lutron/) and [Fine Offset Weather Station](/addons/bindings/fineoffsetweatherstation/) bindings.
 - Lee Ballard ([@ballle98](https://github.com/ballle98)) for improvements to the [DD-WRT](/addons/bindings/ddwrt/) add-on and others.
 
 We are glad to have you, and hope to see much more of you!
 
-Have you not contributed yet?
-Whether you are squashing bugs, polishing the UI, refining documentation, helping with translations or architecting entirely new integrations - every single contribution counts, and your first one could be the start of a longer journey with openHAB.
+## Become Part of It
+
+You don't need to write code to shape the future of openHAB:
+
+- Test new releases, share your experiences and help other users on the [community forum](https://community.openhab.org/).
+- Improve the [documentation](/docs) or help with [translations](https://crowdin.com/profile/openhab-bot).
+- Report issues, join discussions or open your first pull request on [GitHub](https://github.com/openhab).
+
+Our [contribution guide](/docs/developer/contributing) shows you where to start.
+Every single contribution counts, and your first one could be the start of a longer journey with openHAB.
 
 # Highlights
 
@@ -725,5 +719,5 @@ It still defaults to Java 21 for openHAB, but our addition of [Java 25 support](
 # Enjoy and Get in Touch
 
 We are excited to see what you will do with the new features and improvements in openHAB 5.3 — your feedback is always welcome!
-As always, our [community forum](https://community.openhab.org/) is there for questions, comments, and discussions.
+As always, our [community forum](https://community.openhab.org/) is there for your questions, comments and discussions.
 Do not hesitate to get in touch, join our community, receive help, and share your experiences and use cases.
