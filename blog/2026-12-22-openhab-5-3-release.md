@@ -310,9 +310,23 @@ openHAB 5.3 ships with 41 new add-ons:
 - [Volvo Cars Binding](/addons/bindings/volvocars/): Integrates Volvo cars using the official Volvo Cars Connected Vehicle, Energy, and Location APIs.
 - [Windhager Binding](/addons/bindings/windhager/): Connects to Windhager BioWin 2 heating systems over the local network.
 
-Beyond new additions, several existing bindings received massive improvements:
+Beyond new additions, several existing add-ons received massive improvements:
 
-- [TODO Binding](/addons/bindings/TODO/): TODO
+<!--
+  Selected by the number of merged PRs in the 5.3 milestone labelled "enhancement", counted by the add-on tag in the PR title (new add-ons excluded).
+  Descriptions based on the titles of these PRs (collected on 2026-12-22):
+    Home Assistant (9 PRs): https://github.com/openhab/openhab-addons/pulls?q=is%3Apr+is%3Amerged+milestone%3A5.3+label%3Aenhancement+in%3Atitle+%22%5Bhomeassistant%5D%22
+    Lutron (5 PRs): https://github.com/openhab/openhab-addons/pulls?q=is%3Apr+is%3Amerged+milestone%3A5.3+label%3Aenhancement+in%3Atitle+%22%5Blutron%5D%22
+    Matter (4 PRs, the search also matches the unrelated deconz PR #21563): https://github.com/openhab/openhab-addons/pulls?q=is%3Apr+is%3Amerged+milestone%3A5.3+label%3Aenhancement+in%3Atitle+%22%5Bmatter%5D%22
+    YAML Composer (10 PRs): https://github.com/openhab/openhab-addons/pulls?q=is%3Apr+is%3Amerged+milestone%3A5.3+label%3Aenhancement+in%3Atitle+%22%5Byamlcomposer%5D%22
+    Z-Wave JS (4 PRs): https://github.com/openhab/openhab-addons/pulls?q=is%3Apr+is%3Amerged+milestone%3A5.3+label%3Aenhancement+in%3Atitle+%22%5Bzwavejs%5D%22
+-->
+
+- [Home Assistant Binding](/addons/bindings/homeassistant/) (for MQTT devices): New Image, Notify and Date/Time components, tilt support for covers and fixed units.
+- [Lutron Binding](/addons/bindings/lutron/): HomeWorks keypad support, support for legacy HomeWorks processors and physical keypad buttons as trigger channels.
+- [Matter Binding](/addons/bindings/matter/): Upgrade to Matter 1.6.1, water valve support, Thermostat Running State channels and door lock sound volume control.
+- [YAML Composer](/addons/integrations/yamlcomposer/): `!for` loops, scoped local variables, recursive deep merge, dynamic Things and Items, and automatic regeneration when environment variables change.
+- [Z-Wave JS Binding](/addons/bindings/zwavejs/): Node statistics channels, support for stateless value notifications and improved metadata handling.
 
 ### Home Assistant Bridge Binding
 
