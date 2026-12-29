@@ -131,8 +131,12 @@ Just say the wake word, ask your question or give a command, and keep the conver
 Main UI can now listen for a wake word, which turns a wall-mounted tablet into a hands-free voice assistant.
 Choose between "Hey openHAB", "Hey Jarvis", "Hey Jeeves", "Hey Mycroft" and "Alexa", or bring your own [microWakeWord](https://github.com/OHF-Voice/micro-wake-word) model.
 
-The wake word is detected inside the browser, so no audio is sent to your openHAB server until you say it.
-To set it up, enable the voice dialog on the _Help & About_ page and pick a wake word there.
+The wake word is detected inside the browser, without any add-on on your openHAB server, and no audio is sent to the server until you say it.
+Everything after the wake word is processed by your openHAB server, not by your browser or phone.
+You therefore need a [speech-to-text](/docs/configuration/multimedia.html#speech-to-text) and a [text-to-speech](/docs/configuration/multimedia.html#text-to-speech) add-on, for example Whisper and Piper, which both run locally. 
+Select them as defaults in _System Settings → Voice_.
+
+Once that is done, enable the voice dialog on the _Help & About_ page and pick a wake word there.
 You need Chrome 137, Firefox 131, Safari 18.4 or later, and have to access openHAB through HTTPS, as browsers only allow microphone access on secure connections.
 
 For microphones that stream to openHAB directly, the new [microWakeWord Keyword Spotter](/addons/voice/microwakewordks/) add-on detects the same wake words on your server, also completely offline.
