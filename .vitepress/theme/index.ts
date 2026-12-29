@@ -16,6 +16,7 @@ import RedirectLayout from '../layouts/RedirectLayout.vue'
 // General Components
 import Footer from '../components/Footer.vue'
 import DocPreviousVersions from '../components/DocPreviousVersions.vue'
+import ScrollActiveSidebarLink from '../components/ScrollActiveSidebarLink.vue'
 import EditPageLink from '../components/EditPageLink.vue'
 import AddonLogo from '../components/AddonLogo.vue'
 import AddonSearch from '../components/AddonSearch.vue'
@@ -59,6 +60,7 @@ export default {
   Layout: () => {
     return h(DefaultTheme.Layout, null, {
       'sidebar-nav-before': () => h(DocPreviousVersions),
+      'sidebar-nav-after': () => h(ScrollActiveSidebarLink),
       'layout-bottom': () => [h(Footer), h(ConsentBanner)],
     })
   },
