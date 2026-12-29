@@ -344,9 +344,12 @@ Basic UI does not have a login page yet, but support for authentication is alrea
 ### What to Check After the Upgrade
 
 - **VS Code extension:** enable the language server under _Settings → Language Server (LSP)_ if you use it, and only do so in a trusted network.
-- **Implicit user role disabled:** Basic UI and HABPanel no longer show charts and proxied camera images to clients without credentials.
-- **Transformations in Item labels:** sitemaps ignore them for Items that are not defined in `.items` files. Move them to the state description or the label of the sitemap widget.
-- **`playStream` with local files:** this is no longer possible. Put the files in the sounds folder and use `playSound` instead.
+- **Implicit user role disabled:** Basic UI can only be used from trusted networks. HABPanel no longer shows charts and proxied camera images to clients that neither provide credentials nor belong to a trusted network.
+- **Transformations in Item labels:** if an Item created in the UI, through the REST API or in a YAML file has a transformation in its label, such as `Status [MAP(status.map):%s]`, sitemaps now ignore it, because labels can contain names announced by devices.
+  Move the transformation to the state description of the Item (`format` in YAML) or to the label of the sitemap widget. openHAB logs a warning for each affected Item.
+  Items from `.items` files are not affected, as openHAB already treats the part in brackets as their state description. Plain formats such as `[%.1f °C]` keep working everywhere.
+- **Streaming local files:** the `playStream` rule action and the `openhab:audio stream` console command now only accept `http` and `https` URLs, so `file:` URLs no longer work.
+  Put the files in the sounds folder and use `playSound` in rules or `openhab:audio play` on the console instead.
 
 ### Please Upgrade
 
